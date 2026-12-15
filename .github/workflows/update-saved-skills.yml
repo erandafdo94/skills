@@ -1,0 +1,61 @@
+# Once a week, fetch the latest version of every skill in saved/ and open a
+# pull request if anything changed. Nothing reaches main until you merge it.
+name: Update saved skills
+
+on:
+  schedule:
+    - cron: '0 20 * * 0'   # Sundays 20:00 UTC (Monday morning in NZ)
+  workflow_dispatch:       # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-saved-skills
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # The script is written for Windows paths.
+    runs-on: windows-latest
+    env:
+      BRANCH: bot/update-saved-skills
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch latest versions
+        shell: pwsh
+        run: ./scripts/skills.ps1 update
+
+      - name: Open or refresh the pull request
+        shell: pwsh
+        run: |
+          if (-not (git status --porcelain)) { 'Every saved skill is up to date.'; exit 0 }
+
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git switch -C $env:BRANCH
+          git add -A
+          git commit -m 'Update saved skills from their sources'
+          git push --force origin $env:BRANCH
+
+          $stat = git show --stat --format= HEAD
+          $body = @(
+            'The weekly check found newer versions of these saved skills.'
+            ''
+            'Read the diff before merging: skills are instructions Claude follows. After merging, run `git pull` locally and the changes are live.'
+            ''
+            '```'
+            $stat
+            '```'
+          ) -join "`n"
+          Set-Content -Path pr-body.md -Value $body -Encoding utf8
+
+          $open = gh pr list --head $env:BRANCH --state open --json number --jq 'length'
+          if ($open -eq '0') {
+            gh pr create --base main --head $env:BRANCH --title 'Update saved skills' --body-file pr-body.md
+          } else {
+            gh pr edit $env:BRANCH --body-file pr-body.md
+          }
