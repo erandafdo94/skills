@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Skills repo
 
-This repo holds the user's Claude Code skills: `skills/` for ones they wrote, `saved/` for ones copied from other people's repos. It has no build and no tests. The only code is `scripts/skills.ps1` and the weekly workflow that runs it.
+This repo holds the user's Claude Code skills in `skills/`. The script still supports a `saved/` folder for skills copied from other people's repos, but the user doesn't want anyone else's skills kept here: don't add any unless they ask. It has no build and no tests. The only code is `scripts/skills.ps1` and the weekly workflow that runs it.
 
 - Each skill is a folder holding a `SKILL.md`. The name is kebab-case, at most 64 characters, and matches the folder.
 - Start a new skill with `./scripts/skills.ps1 new <name>`. Don't create the folder by hand: the script also links the skill into `~/.claude/skills` and updates the README tables.
