@@ -7,7 +7,9 @@ My personal [Claude Code skills](https://docs.claude.com/en/docs/claude-code/ski
 <!-- skills:start -->
 ### Mine
 
-_None yet. Run `./scripts/skills.ps1 new <name>` to add one._
+| Skill | What it does |
+|---|---|
+| [`doop-to-code`](skills/doop-to-code/SKILL.md) | Implement a Doop design in the codebase so the result matches the Doop frame one-to-one — pixel-exact layout, tokens, type, copy and components — and wire up the backend the screen needs (API contract proposed first, then built end to end). Use this whenever the user wants to build, implement, apply, code up, port or "make it match" a screen, page, frame, flow or component from Doop (a Doop link like /c/<canvas>?frame=…, a frame or page name, or frames marked ready_for_dev), or says the app doesn't match the Doop design, even if they don't say "Doop" explicitly but refer to "the design", "the canvas" or "the mockup" in a project that uses Doop. |
 
 ### Saved from others
 
