@@ -1,0 +1,78 @@
+# The era flow
+
+Ten Claude Code skills for how I build .NET and React systems. Every skill runs on its own: none needs another to have run first, and none depends on skills from other people. They connect only through files in the repo they work on: `CONVENTIONS.md` and the ADRs in `docs/adr/`.
+
+![The era flow](era-flow.png)
+
+```mermaid
+flowchart TD
+  setup["<b>/era-codebase-setup</b><br/>stack, analyzers, test projects<br/>writes CONVENTIONS.md"]
+  research[["<b>7 research lenses</b><br/>books · docs · practitioners<br/>companies at scale · papers<br/>reference repos · the case against"]]
+  arch["<b>/era-architect</b><br/>grills the forces, compares patterns<br/>teaches the pick, writes an ADR"]
+  build["<b>/era-build</b><br/>lists failure modes<br/>builds test first"]
+  unslop["<b>era-unslop</b><br/>strips AI slop from the diff"]
+  pr["<b>/era-pr-ready</b><br/>gates + 4 parallel reviewers<br/>READY or NOT READY"]
+  ship["<b>/era-ship</b><br/>deploy order, what to watch<br/>rollback, verify after deploy"]
+
+  setup --> arch --> build --> unslop --> pr --> ship
+  research -.-> arch
+
+  subgraph any["Run any time"]
+    direction LR
+    debug["<b>/era-debug</b><br/>red repro, root cause<br/>regression test"]
+    check["<b>/era-codebase-check</b><br/>whole-repo audit<br/>ranked by impact"]
+    retro["<b>/era-retro</b><br/>session corrections<br/>become rules"]
+    help["<b>/era-help</b><br/>which skill<br/>fits now"]
+  end
+
+  shared[("<b>Shared through the repo</b><br/>CONVENTIONS.md · docs/adr/ · no task state between skills")]
+
+  ship ~~~ any
+  any ~~~ shared
+
+  classDef step fill:#ffffff,stroke:#1c1c1a,stroke-width:2px,color:#1c1c1a
+  classDef side fill:#ffffff,stroke:#1c1c1a,stroke-width:2px,stroke-dasharray:6 4,color:#1c1c1a
+  classDef res fill:#f6e7df,stroke:#b5562f,stroke-width:2px,color:#1c1c1a
+  classDef data fill:#e8efe9,stroke:#2f5d50,stroke-width:2px,color:#1c1c1a
+  class setup,arch,build,unslop,pr,ship step
+  class debug,check,retro,help side
+  class research res
+  class shared data
+  style any fill:#f7f6f2,stroke:#c9c6bc,stroke-width:1px,color:#6b6a64
+```
+
+## The skills
+
+| Skill | What it does |
+|---|---|
+| [`/era-codebase-setup`](../skills/era-codebase-setup/SKILL.md) | Detects the stack, proposes layout, analyzers and test projects, asks before installing, writes `CONVENTIONS.md` |
+| [`/era-architect`](../skills/era-architect/SKILL.md) | Grills the requirement for the forces that decide the design, runs 7 research lenses in parallel, compares 2 or 3 patterns with the simplest always included, teaches the pick, lists tasks, offers an ADR |
+| [`/era-build`](../skills/era-build/SKILL.md) | Copies the shape of the closest existing feature, lists failure modes, builds test first |
+| [`era-unslop`](../skills/era-unslop/SKILL.md) | Strips narrating comments, dead code, needless null checks and one-use interfaces from the diff |
+| [`/era-pr-ready`](../skills/era-pr-ready/SKILL.md) | Build, format, types, tests and package gates, then 4 parallel reviewers (correctness, design, production, spec), ending in READY or NOT READY |
+| [`/era-ship`](../skills/era-ship/SKILL.md) | Release plan: deploy order, signals to watch, rollback; `verify` checks the signals after deploy |
+| [`/era-debug`](../skills/era-debug/SKILL.md) | Red reproduction, ranked hypotheses, root cause, regression test |
+| [`/era-codebase-check`](../skills/era-codebase-check/SKILL.md) | Whole-repo audit for drift, ranked by impact and fix cost |
+| [`/era-retro`](../skills/era-retro/SKILL.md) | Turns the session's corrections into rules in `CONVENTIONS.md`, ADRs, `CLAUDE.md` or the skills |
+| [`/era-help`](../skills/era-help/SKILL.md) | Lists the skills and suggests one for what you are doing |
+
+[`era-shared`](../skills/era-shared/README.md) is not a skill. It holds the review checklist, the failure-mode categories and the licence list that several skills read.
+
+## Install
+
+```sh
+git clone https://github.com/erandafdo94/skills
+cp -R skills/skills/era-* ~/.claude/skills/
+```
+
+Copy `era-shared` along with the skills; several of them link to it.
+
+## Sources
+
+The architect's research draws on the books and sources in [SOURCES.md](../skills/era-architect/SOURCES.md), including *Designing Data-Intensive Applications*, *Fundamentals of Software Architecture*, *Software Architecture: The Hard Parts*, *Patterns of Enterprise Application Architecture*, *Domain-Driven Design*, *Enterprise Integration Patterns*, *Microservices Patterns*, *Release It!*, *Refactoring* and *Unit Testing Principles, Practices, and Patterns*.
+
+## Credits
+
+Inspired by [Matt Pocock's skills](https://github.com/mattpocock/skills), whose `writing-for-agents` skill shaped how these are written, and by [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills).
+
+The PNG is rendered from [era-flow.mmd](era-flow.mmd).

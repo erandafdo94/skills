@@ -1,6 +1,6 @@
 ---
 name: era-unslop
-description: "Strip AI slop from a code diff: narrating comments, dead code, needless defensive checks, speculative abstractions, log spam. Use when the user says unslop or clean up AI code, or before a commit or PR."
+description: "Strip AI slop from a code diff: narrating comments, dead code, needless defensive checks, speculative abstractions, log spam. Use when the user asks to unslop, de-slop or clean up AI-written code."
 ---
 
 Remove **slop** from the changed code. Slop is code or comments an experienced engineer on this repo would delete in review: it adds lines without adding behaviour or meaning.
@@ -9,7 +9,7 @@ Remove **slop** from the changed code. Slop is code or comments an experienced e
 
 The diff only: `git diff` plus untracked files, or `git diff <base>...HEAD` if a base is given. Every line outside the diff stays untouched, even when it is sloppy; list it at the end as "outside scope" instead.
 
-`CONVENTIONS.md` overrides every rule below. If the repo asks for something a rule would remove (for example, XML docs on every public member), keep it.
+`CONVENTIONS.md` overrides every rule below, if it exists. If the repo asks for something a rule would remove (for example, XML docs on every public member), keep it.
 
 ## Rules
 
@@ -21,7 +21,7 @@ Apply every rule to every hunk.
 3. **Cut chat leftovers.** Delete `// In a real app...`, `// You may want to...`, `// This ensures that...`, and TODOs the change added without a ticket reference.
 4. **Docs earn their place.** Keep XML docs and JSDoc on public library APIs. Delete those that only echo the member name (`/// <summary>Gets the name.</summary>`).
 5. **Plain text.** No emojis or decorative separator lines in comments, logs or exception messages.
-6. For the wording of comments you keep, follow the prose rules in `~/.claude/skills/unslop/SKILL.md`.
+6. **Comments you keep** are one plain sentence in the present tense, with the filler cut ("Retries twice because the vendor drops the first call after idle." not "This is important because it ensures that...").
 
 ### Code
 7. **Dead code goes.** Unused usings and imports, variables, parameters, private members, and commented-out code.

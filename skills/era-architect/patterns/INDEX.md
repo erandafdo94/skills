@@ -1,6 +1,6 @@
 # Pattern catalog index
 
-The catalog is a map, not the territory. Each entry gives when to use it, when to avoid it, how it looks in .NET or React, and a source. Verify library versions and licensing against current docs before recommending a library.
+The catalog is a map, not the territory. Each entry gives when to use it, when to avoid it, how it looks in .NET or React, and a source. Verify library versions against current docs, and licences against [libraries.md](../../era-shared/libraries.md), before recommending a library.
 
 Route the problem by its signals:
 

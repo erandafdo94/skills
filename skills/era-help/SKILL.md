@@ -1,0 +1,22 @@
+---
+name: era-help
+description: List the era skills and suggest which one fits what you are doing now.
+disable-model-invocation: true
+argument-hint: "Optional: what you are about to do"
+---
+
+Show the user this table. If they described what they are about to do, recommend one skill for it first, in one line with the reason.
+
+| Skill | Use it when |
+|---|---|
+| `/era-codebase-setup` | Starting a repo, or adding structure, analyzers, tests and `CONVENTIONS.md` to one |
+| `/era-architect` | A requirement needs a design decision: which pattern, which trade-off |
+| `/era-build` | You have one task to implement |
+| `/era-debug` | Something is broken or slow |
+| `/era-unslop` | AI-written code needs cleaning before review |
+| `/era-pr-ready` | Your branch is done and you want a READY or NOT READY verdict |
+| `/era-ship` | The PR is approved and you want a safe release plan, or to verify a deploy |
+| `/era-codebase-check` | You want a health audit of the whole repo |
+| `/era-retro` | At the end of a session, to turn corrections into rules |
+
+Every skill runs on its own. None needs another to have run first.

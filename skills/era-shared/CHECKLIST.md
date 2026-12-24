@@ -1,6 +1,6 @@
 # Review checklist
 
-Shared by `era-pr-ready` (applied to a diff) and `era-codebase-check` (applied to the whole repo). `CONVENTIONS.md` and the ADRs override any item here.
+Shared by `era-pr-ready` (applied to a diff), `era-codebase-check` (applied to the whole repo) and `era-ship`. `CONVENTIONS.md` and the ADRs override any item here.
 
 ## Severity
 
@@ -11,7 +11,7 @@ Shared by `era-pr-ready` (applied to a diff) and `era-codebase-check` (applied t
 ## Correctness and failure modes
 - The code does what the task or issue asked; nothing is missing or extra.
 - Edge cases: empty, null, max size, boundaries, duplicates.
-- Each category in `~/.claude/skills/era-build/failure-modes.md` is handled where it applies.
+- Each category in [failure-modes.md](failure-modes.md) is handled where it applies.
 - Errors travel the way `CONVENTIONS.md` says, and the caller gets a useful response (ProblemDetails, correct status code).
 
 ## Tests

@@ -11,51 +11,68 @@ A **force** is a fact about the problem that changes which pattern wins: load, d
 
 ## 1. Read the ground
 
-Restate the requirement in one line. If you are inside a repo, read `CONVENTIONS.md`, every ADR in `docs/adr/`, and enough of the code to name the current architecture (layering, how modules talk, the data store, the frontend state approach).
+Restate the requirement in one line. If you are inside a repo, read `CONVENTIONS.md` and `docs/adr/` if they exist, and enough of the code to name the current architecture (layering, how modules talk, the data store, the frontend state approach).
 
 Done when you can state the current architecture in two lines, or have confirmed there is no repo.
 
-## 2. Pin the forces
+## 2. Map the candidates and start research
 
-Ask only the questions whose answers change the choice. Ask them in one batch, each with your assumed answer, so the user can reply "all fine" or correct one. Use concrete numbers ("~50 orders/sec at peak?"), never "how much load?".
+Read [patterns/INDEX.md](patterns/INDEX.md) and every catalog file it routes this problem to. Note the candidate patterns, always including the **simplest viable** one (often plain CRUD, a transaction script, or what the repo already does).
 
-Done when every force that could flip the recommendation is answered or explicitly assumed.
+Then follow [RESEARCH.md](RESEARCH.md) to launch the research lenses as parallel background agents, across the sources in [SOURCES.md](SOURCES.md). Tell the user they are running.
 
-## 3. Research
+Done when the agents are launched and the candidate list is written down.
 
-Read [patterns/INDEX.md](patterns/INDEX.md) and every catalog file it routes this problem to. The catalog gives you the candidates; research decides between them.
+## 3. Grill the forces
 
-Then go wide: follow [RESEARCH.md](RESEARCH.md) to launch the research lenses as parallel background agents, across the sources in [SOURCES.md](SOURCES.md). Tell the user they are running and keep going with step 2 while they read.
+While the research runs, interview the user relentlessly about the requirement. Walk the decision tree: each answer can open a new branch, and you follow every branch to its end.
 
-Done when every lens has reported and you have the synthesis from RESEARCH.md. Every claim in steps 4 and 5 carries its source.
+- Ask **one question at a time**, each with your recommended answer, so the user can reply "yes" or correct it.
+- Use concrete numbers: "~50 orders/sec at peak?", never "how much load?".
+- Answer from the code yourself whenever the code can answer, and ask the user only what it cannot.
+- Ask about the failure cases too: what happens when a step fails halfway, and what the business can tolerate losing.
 
-## 4. Recommend
+Done when every force that could flip the recommendation is answered or explicitly assumed, and the user confirms a one-line-per-force summary.
 
-Present 2 or 3 candidates in one table. The **simplest viable** option (often plain CRUD, a transaction script, or the pattern the repo already uses) is always one of them.
+If a confirmed force adds a candidate the research did not cover, launch one more lens 1 agent for it.
+
+## 4. Synthesise
+
+Wait for every research agent to report, then synthesise as [RESEARCH.md](RESEARCH.md) describes.
+
+Done when every lens has reported and each claim you will use has its source.
+
+## 5. Recommend
+
+Present 2 or 3 candidates in one table, the simplest viable one included:
 
 | Candidate | Fits because | Costs | Wrong when |
 |---|---|---|---|
 
 Then recommend one, in one line that names the forces deciding it. When the simplest viable option wins, say so plainly: that is a good outcome.
 
-Below the table, under **What the sources say**, give up to 5 bullets: where the research agrees, where it conflicts and which force settles it, and the strongest counterargument to your pick.
+Below the table, under **What the sources say**, give up to 5 bullets: where the research agrees, where it conflicts and which force settles it, and the strongest counterargument to your pick with your answer to it.
 
-## 5. Teach
+Done when every row names the force that decides it, and the counterargument has an answer.
+
+## 6. Teach
 
 Teach the recommended pattern as a short **lesson**:
 
 - **Core idea**: what problem it solves, in 2 or 3 bullets.
 - **In this codebase**: the folders, types and one short code sketch in the repo's own stack and naming.
 - **The trap**: the mistake teams make when they adopt it.
-- **Read next**: one source, with the book chapter or the URL, from the catalog or the research.
+- **Read next**: one source, with the book chapter or the URL.
 
-Teach each unfamiliar term the lesson uses, in a few words, the first time it appears. Close by offering a deeper lesson or a 3-question check.
+Teach each unfamiliar term the lesson uses, in a few words, the first time it appears. Close by offering a deeper lesson or a 3-question check, and run either one here if the user says yes.
 
-## 6. Tasks
+## 7. Tasks
 
 List the work as ordered, codeable tasks in chat. Each task is a **vertical slice**: it cuts through every layer it needs and leaves the app working. Give each task one line of what and one line of its done criterion. The first task is the thinnest end-to-end path, a **tracer bullet**.
 
-## 7. Record the decision
+Done when every task has a done criterion and task 1 is the tracer bullet.
+
+## 8. Record the decision
 
 Offer an ADR when all three are true: the decision is hard to reverse, a future reader would be surprised by it, and there was a real trade-off. Write it on a yes, to `docs/adr/NNNN-slug.md` (next number after the highest existing one; create the folder if needed):
 
@@ -67,4 +84,4 @@ Offer an ADR when all three are true: the decision is hard to reverse, a future 
 **Rejected**: {alternative}, because {reason}.
 ```
 
-End with the next step: `/era-build` with task 1.
+End by telling the user they can build task 1 with `/era-build`.

@@ -23,7 +23,7 @@
 - **Avoid when**: features share heavy domain rules; those then get duplicated across slices.
 - **.NET**: `Features/Orders/PlaceOrder.cs` holding request, validator, handler and endpoint together.
 - **Source**: Bogard, "Vertical Slice Architecture" (jimmybogard.com).
-- **Licensing**: MediatR moved to a commercial licence in 2025. Plain handler classes or minimal API endpoints do the same job.
+- **Licensing**: check MediatR against [libraries.md](../../era-shared/libraries.md). Plain handler classes or minimal API endpoints do the same job.
 
 ## Modular monolith
 - **Use when**: you need clear module boundaries but one deployable. This is the default for a new system with a small to mid-size team.

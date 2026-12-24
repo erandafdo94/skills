@@ -11,7 +11,7 @@ Audit the codebase for **drift**: places where the code has moved away from `CON
 
 List the projects and packages, their size in lines, and the test projects. Scope is the user's path, or the whole repo.
 
-If `CONVENTIONS.md` is missing, say so and offer `/era-codebase-setup`. Until then, audit against the checklist alone.
+If `CONVENTIONS.md` is missing, audit against the checklist and the dominant patterns of the code, and mention that `/era-codebase-setup` can write one.
 
 ## 2. Mechanical checks
 
@@ -22,11 +22,11 @@ Run each and record the result:
 - The full test suite, with coverage if it is configured.
 - Architecture tests, if they exist.
 - Packages: `dotnet list package --vulnerable --include-transitive`, `dotnet list package --outdated`, `npm audit`, `npm outdated`.
-- Licences: flag MediatR, AutoMapper, MassTransit v9+ and FluentAssertions v8+ if present.
+- Licences: flag every package listed in [libraries.md](../era-shared/libraries.md).
 
 ## 3. Audit
 
-Spawn one sub-agent per area in parallel, in the foreground (each backend project or module, and the frontend). Give each the area's path, the paths to `CONVENTIONS.md` and the ADRs, and `~/.claude/skills/era-pr-ready/CHECKLIST.md`.
+Spawn one sub-agent per area in parallel, in the foreground (each backend project or module, and the frontend). Give each the area's path, the paths to `CONVENTIONS.md` and the ADRs, and the path to [CHECKLIST.md](../era-shared/CHECKLIST.md).
 
 The brief for each: "Apply every checklist section, plus the structure checks below, to this area. Report each finding with `file:line` or the folder, the item, a severity (as defined in CHECKLIST.md), and the fix cost: S (under 1 hour), M (under 1 day), L (more). Group repeated instances of one finding into a single entry with a count and three examples. Under 500 words."
 
@@ -55,4 +55,4 @@ Show the user, in chat:
 {The remaining findings grouped per area, one line each.}
 ```
 
-Rank by severity first, then by how much code the finding touches, then by lowest fix cost. Offer to write the full report to a file, and to fix any items the user picks, one at a time, through `/era-build`.
+Rank by severity first, then by how much code the finding touches, then by lowest fix cost. Offer to write the full report to a file, and to fix the items the user picks here, one at a time: plan it, confirm it, fix it test first, and run the build and tests after each.

@@ -2,12 +2,19 @@
 
 ## My skills
 
+The era skills form one flow; see [docs/era-flow.md](docs/era-flow.md).
+
+
 - [doop-to-code](skills/doop-to-code/SKILL.md): Turn a Doop design into working code that matches the design.
-- [era-architect](skills/era-architect/SKILL.md): Turn a requirement into an architecture pattern and codeable tasks.
-- [era-build](skills/era-build/SKILL.md): Implement one task, listing how it could fail first.
+- [era-architect](skills/era-architect/SKILL.md): Turn a requirement into an architecture pattern, teach it, and list the tasks.
+- [era-build](skills/era-build/SKILL.md): Implement one task test first, listing how it could fail first.
 - [era-codebase-check](skills/era-codebase-check/SKILL.md): Clean-code audit of the repo, ranked by impact.
-- [era-codebase-setup](skills/era-codebase-setup/SKILL.md): Set up a .NET or React repo with conventions.
+- [era-codebase-setup](skills/era-codebase-setup/SKILL.md): Set up a .NET or React repo with tests and conventions.
+- [era-debug](skills/era-debug/SKILL.md): Find and fix a bug's root cause, with a regression test.
+- [era-help](skills/era-help/SKILL.md): List the era skills and suggest one.
 - [era-pr-ready](skills/era-pr-ready/SKILL.md): Review the branch and give a READY or NOT READY verdict.
+- [era-retro](skills/era-retro/SKILL.md): Turn a session's corrections into lasting rules.
+- [era-ship](skills/era-ship/SKILL.md): Plan a safe release and verify it after deploy.
 - [era-unslop](skills/era-unslop/SKILL.md): Strip AI slop from a code diff.
 - [list-skills](skills/list-skills/SKILL.md): Build or refresh a searchable, categorized "My skills" artifact page.
 

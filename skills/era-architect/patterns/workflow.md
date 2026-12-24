@@ -17,7 +17,7 @@
 - **Avoid when**: everything lives in one database; use a local transaction.
 - **.NET**: a saga state machine in MassTransit, or a durable workflow engine (below). Every step and every compensation is idempotent.
 - **Source**: Richardson, *Microservices Patterns*, ch.4. Garcia-Molina and Salem, "Sagas" (1987).
-- **Licensing**: MassTransit v9 is commercial; v8 stays open source. Verify the current terms.
+- **Licensing**: check MassTransit against [libraries.md](../../era-shared/libraries.md).
 
 ## Saga: choreography
 - **Use when**: 2 or 3 steps with simple compensation, where each service reacts to the previous event.

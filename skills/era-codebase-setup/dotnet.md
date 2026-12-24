@@ -37,8 +37,8 @@ Use `.editorconfig` plus `dotnet format`. Take `.editorconfig` from `dotnet new 
 | Need | Recommended | Alternative | Why |
 |---|---|---|---|
 | Test framework | xUnit v3 | TUnit, NUnit | Widest ecosystem; v3 adds parallelism control and better async |
-| Assertions | Shouldly | AwesomeAssertions | FluentAssertions v8+ needs a commercial licence; AwesomeAssertions is its open-source fork |
-| Mocks | NSubstitute | none (hand-written fakes) | Clean syntax. Moq had the 2023 SponsorLink data-collection incident |
+| Assertions | Shouldly | AwesomeAssertions | FluentAssertions has licence terms to check (see libraries.md) |
+| Mocks | NSubstitute | none (hand-written fakes) | Clean syntax; see libraries.md for Moq |
 | API integration | `WebApplicationFactory` (`Microsoft.AspNetCore.Mvc.Testing`) | | Runs the real pipeline in memory |
 | Real database | Testcontainers (`Testcontainers.PostgreSql`, `Testcontainers.MsSql`, and others) | | Tests the real engine. The EF Core in-memory provider hides SQL behaviour, constraints and transactions |
 | DB reset between tests | Respawn | Transaction rollback per test | Fast and deterministic |
@@ -50,4 +50,4 @@ Integration tests share one container per test collection (xUnit collection fixt
 
 ## Libraries to flag
 
-These moved to commercial licences in 2025. Mention it whenever one is proposed or already present: MediatR, AutoMapper, MassTransit v9+, FluentAssertions v8+. Plain handlers and hand-written mapping often remove the need for the first two.
+Check every proposed or existing package against [libraries.md](../era-shared/libraries.md) and flag any match.
