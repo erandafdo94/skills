@@ -17,7 +17,10 @@ The era skills form one flow; see [docs/era-flow.md](docs/era-flow.md).
 - [era-ship](skills/era-ship/SKILL.md): Plan a safe release and verify it after deploy.
 - [era-unslop](skills/era-unslop/SKILL.md): Strip AI slop from a code diff.
 - [list-skills](skills/list-skills/SKILL.md): Build or refresh a searchable, categorized "My skills" artifact page.
+- [teach-adhd](skills/teach-adhd/SKILL.md): Teach a topic over many sessions with short, ADHD-friendly lessons.
 
 ## Bookmarks
 
-No links saved yet. Add a link and a short note on what it’s useful for. Bookmarks aren’t installed skills.
+- [mattpocock/skills `teach`](https://github.com/mattpocock/skills): The original teach skill that `teach-adhd` is adapted from.
+
+Bookmarks aren’t installed skills.
