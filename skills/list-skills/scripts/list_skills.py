@@ -124,6 +124,15 @@ def collect():
     skills = [s for s in scan(CLAUDE / "skills", "installed") if s["name"] != "synced"]
     for d in project_dirs():
         skills += scan(d, "installed")
+    # mine = skills the user wrote, kept in their skills repo (LIST_SKILLS_REPO, default ~/Projects/skills)
+    repo = Path(os.environ.get("LIST_SKILLS_REPO", HOME / "Projects" / "skills")) / "skills"
+    have = {s["name"]: s for s in skills}
+    for s in scan(repo, "mine"):
+        if s["name"] in have:
+            have[s["name"]]["source"] = "mine"
+        else:
+            s["enabled"] = False  # in the repo but not installed, so Claude can't run it yet
+            skills.append(s)
     skills += plugin_skills()
     skills += synced_plugin_skills()
     # claude = Anthropic's skills synced from the claude.ai account (invoked as anthropic-skills:name)
@@ -134,6 +143,7 @@ def collect():
 
 
 SECTIONS = {
+    "mine": ("✍️", "Made by you", "from your skills repo"),
     "installed": ("👤", "Installed by you", ""),
     "plugin": ("🧩", "From plugins", ""),
     "claude": ("🤖", "Built into Claude (from your claude.ai account)", "type as anthropic-skills:<name>"),

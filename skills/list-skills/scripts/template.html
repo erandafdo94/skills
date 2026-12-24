@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My skills</title>
+<meta name="claude:search" content="A searchable catalog of the Claude Code skills available on one machine. Type to search, or filter by category such as engineering, productivity or design, and by where each skill comes from. Each row shows the command to run it and a short label, with a copy button. Like a command palette or app directory for skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--card:light-dark(#fff,#20252a);--ink:light-dark(#0b0d0f,#f2f4f6);--mute:light-dark(#4a535b,#a3acb4);--line:light-dark(#b9c2ca,#323a41);--red:light-dark(#d0200f,#ff4a3d);--chip:light-dark(#e9edf0,#2a3036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,4vw,56px);align-items:end}
+.big{font-size:clamp(56px,9vw,104px);font-family:"Inter Tight",sans-serif;font-weight:700;line-height:.95;letter-spacing:-.02em}
+.big small{display:block;font-size:20px;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:6px}
+.strips{display:grid;gap:8px}
+.strip{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.strip i{display:block;height:10px;background:var(--ink);border-radius:2px}
+.strip b{color:var(--ink);text-align:end;font-weight:600}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.bar .wrap{display:grid;gap:10px}
+#q{width:100%;font:inherit;font-size:18px;padding:12px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);min-height:52px}
+#q:focus{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:14px;font-weight:500;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--chip);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible,.copy:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chips span{opacity:.65;margin-left:4px}
+main .wrap{display:grid;gap:28px}
+section h2{font-size:clamp(24px,3vw,32px);display:flex;gap:10px;align-items:baseline;margin-bottom:10px}
+section h2 span{font-size:16px;color:var(--mute);font-family:Inter,sans-serif;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 12px 12px 14px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+code{font:500 14px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;color:var(--ink)}
+.lbl{grid-column:1;color:var(--mute);font-size:15px}
+.meta{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute)}
+.tag{border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.off{color:var(--red);border-color:var(--red)}
+.copy{grid-column:2;grid-row:1/span 3;align-self:center;font:inherit;font-size:14px;font-weight:600;min-width:64px;min-height:44px;border:1px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+.copy.ok{background:var(--red);border-color:var(--red);color:#fff}
+.desc{margin:0;padding:0 14px 14px;font-size:15px;color:var(--mute)}
+mark{background:transparent;color:var(--red);font-weight:600}
+.empty{padding:40px 0;font-size:18px;color:var(--mute)}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:720px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.copy{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="big" id="total">0<small>skills ready to run</small></div>
+  <div class="strips" id="strips"></div>
+</div></header>
+<div class="bar band"><div class="wrap">
+  <input id="q" type="search" placeholder="Search skills — try “review”, “deploy”, “pdf”" autocomplete="off" aria-label="Search skills">
+  <div class="row chips" id="cats" aria-label="Category"></div>
+  <div class="row chips" id="srcs" aria-label="Source"></div>
+</div></div>
+<main class="band"><div class="wrap" id="list"></div></main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const S = D.skills;
+  const SRC = {mine:'Made by me', installed:'Installed', plugin:'Plugins', builtin:'Built-in', claude:'claude.ai', agents:'~/.agents'};
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = id => document.getElementById(id);
+  const cats = D.categories.filter(c => S.some(s => s.category === c));
+  const state = {q:'', cat:'All', src:'All'};
+  try { const saved = JSON.parse(localStorage.getItem('ls-filters') || '{}'); Object.assign(state, {cat: saved.cat || 'All', src: saved.src || 'All'}); } catch (e) {}
+  if (!['All', ...cats].includes(state.cat)) state.cat = 'All';
+  if (!['All', ...Object.keys(SRC)].includes(state.src)) state.src = 'All';
+
+  const usable = S.filter(s => s.source !== 'agents').length;
+  $('total').firstChild.textContent = usable;
+  const bySrc = Object.keys(SRC).map(k => [k, S.filter(s => s.source === k).length]).filter(([, n]) => n);
+  const max = Math.max(...bySrc.map(([, n]) => n));
+  $('strips').innerHTML = bySrc.map(([k, n]) => `<div class="strip"><span>${SRC[k]}</span><i style="width:${n / max * 100}%"></i><b>${n}</b></div>`).join('');
+  $('foot').textContent = `Updated ${D.generated}. ~/.agents skills aren't loaded by Claude Code${D.hidden ? `; ${D.hidden} copies of skills above are hidden` : ''}. Run any skill with /name, or just ask in plain words.`;
+
+  const hit = (s, q) => !q || [s.name, s.label, s.category, s.description, s.plugin].join(' ').toLowerCase().includes(q);
+  const hl = (t, q) => { const e = esc(t); if (!q) return e; const i = e.toLowerCase().indexOf(esc(q)); return i < 0 ? e : e.slice(0, i) + '<mark>' + e.slice(i, i + esc(q).length) + '</mark>' + e.slice(i + esc(q).length); };
+
+  function chips() {
+    const pool = S.filter(s => hit(s, state.q));
+    const count = (c, k) => pool.filter(s => (c === 'All' || s.category === c) && (k === 'All' || s.source === k)).length;
+    $('cats').innerHTML = ['All', ...cats].map(c => `<button data-cat="${esc(c)}" aria-pressed="${state.cat === c}">${esc(c)}<span>${count(c, state.src)}</span></button>`).join('');
+    $('srcs').innerHTML = ['All', ...bySrc.map(([k]) => k)].map(k => `<button data-src="${k}" aria-pressed="${state.src === k}">${k === 'All' ? 'Any source' : SRC[k]}<span>${count(state.cat, k)}</span></button>`).join('');
+  }
+
+  function render() {
+    const q = state.q;
+    const list = S.filter(s => hit(s, q) && (state.cat === 'All' || s.category === state.cat) && (state.src === 'All' || s.source === state.src));
+    chips();
+    if (!list.length) { $('list').innerHTML = `<p class="empty">No skill matches “${esc(state.q)}”. Try a broader word, or ask Claude to make one.</p>`; return; }
+    $('list').innerHTML = cats.map(c => {
+      const items = list.filter(s => s.category === c);
+      if (!items.length) return '';
+      return `<section><h2>${esc(c)} <span>${items.length}</span></h2><div class="grid">${items.map(s => `
+        <details><summary>
+          <code>${hl('/' + s.name, q)}</code>
+          <button class="copy" data-copy="/${esc(s.name)}" aria-label="Copy /${esc(s.name)}">Copy</button>
+          <span class="lbl">${hl(s.label, q)}</span>
+          <span class="meta"><span class="tag">${esc(s.plugin || SRC[s.source])}</span>${s.enabled === false ? `<span class="tag off">${s.source === 'mine' ? 'not installed' : 'plugin off'}</span>` : ''}${s.source === 'agents' ? '<span class="tag">not loaded</span>' : ''}</span>
+        </summary>${s.description ? `<p class="desc">${hl(s.description, q)}</p>` : ''}</details>`).join('')}</div></section>`;
+    }).join('');
+  }
+
+  const save = () => { try { localStorage.setItem('ls-filters', JSON.stringify({cat: state.cat, src: state.src})); } catch (e) {} };
+  $('q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.cat) { state.cat = b.dataset.cat; save(); render(); }
+    else if (b.dataset.src) { state.src = b.dataset.src; save(); render(); }
+    else if (b.dataset.copy) {
+      e.preventDefault();
+      navigator.clipboard?.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1200); }).catch(() => { b.textContent = 'Select'; });
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); } });
+  render();
+}
+</script>
+</body>
+</html>
