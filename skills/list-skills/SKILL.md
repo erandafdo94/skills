@@ -1,56 +1,72 @@
 ---
 name: list-skills
-description: List every skill available locally, grouped by where it comes from — installed by the user, from plugins, built into Claude, and other agents' skills in ~/.agents — each with a short label. Use when the user asks what skills they have, which skills are available or installed, to "list my skills", or whether a skill for something exists.
+description: Build or refresh a searchable Claude artifact page of every skill available locally — installed by the user, from plugins, built into Claude, and other agents' skills in ~/.agents — sorted into categories like engineering, productivity and design. Use when the user asks what skills they have, which skills are available or installed, to "list my skills", to update their skills page, or whether a skill for something exists.
 ---
 
-# List local skills
+# Skills catalog artifact
 
-Get the data:
+Output is one artifact titled **My skills**: a search box, category and source filters, and a row per skill. Create it the first time; after that, update the same artifact so the link never changes.
+
+**Quick question only?** If the user just asks whether a skill for X exists, run `list_skills.py --filter X` and answer in chat in 1–3 lines. Skip the page unless they ask.
+
+## 1. Get the data
 
 ```bash
 python3 ~/.claude/skills/list-skills/scripts/list_skills.py --json
 ```
 
-Add `--filter <text>` when the user asks whether a skill for a topic exists. (Without `--json` the script prints a quick terminal view.)
+**Built-in Claude Code skills aren't on disk.** Take them from your own available-skills list in this session: every skill there that the script didn't return (e.g. `loop`, `simplify`, `code-review`, `init`, `security-review`, `schedule`, `run`, `update-config`, `claude-api`, `artifact-*`, `dataviz`).
 
-Each entry's `source` tells you which section it goes in:
+## 2. Write labels.json
 
-| source | section |
+Write it in your scratchpad (or the cwd if there's none). One entry per skill from the script, plus each built-in:
+
+```json
+[
+  {"name": "mattpocock-skills:tdd", "category": "Engineering", "label": "Test-first development"},
+  {"name": "loop", "category": "Productivity", "label": "Repeat a task on a timer",
+   "source": "builtin", "description": "Run a prompt on a recurring interval."}
+]
+```
+
+- **mine**: skills from the user's own repo (`LIST_SKILLS_REPO`, default `~/Projects/skills`) come back with `source: mine` and show as "Made by me". Label them like any other.
+- **name**: exactly as the script prints it. Skip `other-agents` entries whose last name part matches an already loaded skill; the build hides those.
+- **label**: at most 5 words, written by you from the description. Never copy description text.
+- **category**: exactly one of the list below. Pick by what the skill is for, not where it comes from.
+- **source + description**: only for built-ins (`"source": "builtin"`), with a one-line description you write.
+
+| category | goes here |
 |---|---|
-| `installed` | 👤 Installed by you (`~/.claude/skills`, plus project `.claude/skills`) |
-| `plugin:<id>` | 🧩 From plugins (installed plugins, plus plugins synced from claude.ai) |
-| `claude` | 🤖 Built into Claude, "from your claude.ai account" part |
-| `other-agents` | 🗂 Other stuff in `~/.agents` (Claude Code doesn't load these) |
+| Engineering | building features, TDD, debugging, architecture, APIs, codebase design |
+| Code review & quality | review, cleanup, security review, unslop, PR prep |
+| Infra & deploy | Railway, hosting, CI, cloud agents, scheduling infra |
+| Design & UI | UI/UX, design systems, critique, accessibility, design-to-code |
+| Writing & docs | copy, docs, PR bodies, CLAUDE.md, writing workflows |
+| Research | deep research, user research, synthesis |
+| Data & charts | dataviz, dashboards, market analysis |
+| Office files | docx, pdf, pptx, xlsx, Google Workspace |
+| Marketing & SEO | SEO, landing pages, conversion |
+| Productivity | loops, reminders, morning brief, browsers, computer use, widgets |
+| Claude setup | settings, keybindings, plugins, skills, MCP, approvals, Telegram |
+| Other | nothing above fits |
 
-**Built-in Claude Code skills aren't on disk.** Take them from your own available-skills list in this session: every skill there that the script didn't return (e.g. `loop`, `simplify`, `code-review`, `init`, `security-review`, `schedule`, `run`, `update-config`, `claude-api`, `artifact-*`, `dataviz`). They go in 🤖 Built into Claude, "ships with Claude Code" part.
+## 3. Build the page
 
-## Output format: ADHD-friendly
-
-Show exactly four sections, in this order. Do not paste the script output. Match [example-output.md](example-output.md) exactly: same headline line, emojis, headings, sub-headings and label style. That example cuts lists short with `…`; your real output lists every skill.
-
-```
-🧰 **N skills ready** · 👤 a yours · 🧩 b plugins · 🤖 c built-in · 🗂 d in ~/.agents
-
-## 👤 Installed by you (a)
-- `name`: label
-
-## 🧩 From plugins (b)
-**plugin-name** (n): type as `plugin-name:skill`
-- `skill`: label
-
-## 🤖 Built into Claude (c)
-**Ships with Claude Code** (n)
-- `name`: label
-**From your claude.ai account** (n): type as `anthropic-skills:name`
-- `name`: label
-
-## 🗂 Other stuff in ~/.agents (d): not loaded by Claude Code
-- `name`: label
+```bash
+python3 ~/.claude/skills/list-skills/scripts/build_page.py <labels.json> <scratchpad>/my-skills.html
 ```
 
-Rules:
-- The label is **at most 5 words**, and you write it yourself from the description. Never copy description text.
-- In 🧩, give each plugin its own bold sub-heading, with the biggest plugin first. Put near-duplicates on one line (`grill-me` / `grilling` / `grill-with-docs`: stress-test a plan). Mark disabled plugins `(off)`.
-- In 🗂, list only skills not already shown above, and end with `+ N copies of skills above (hidden)`.
-- Sort alphabetically within each group. No tables, paths or paragraphs.
-- End with one tip line: `💡 Run any skill with /name, or just ask in plain words.`
+If it exits 1, it names skills you missed or bad categories. Fix `labels.json` and rerun. Don't edit the HTML by hand; change `scripts/template.html` if the design needs to change.
+
+## 4. Publish: create or update
+
+1. **Find the existing artifact.** Read `~/.claude/skills/list-skills/.artifact` (holds its URL or slug). If it's missing, list your own artifacts searching for the exact title `My skills`.
+2. **Found it** → republish the new HTML to that same artifact (fetch its current version first if your tool needs a `base_version`). Keep the title and icon.
+3. **Not found** (or the saved one was deleted) → publish a new artifact with title `My skills` and icon `list`.
+4. **Save** the artifact's URL or slug to `~/.claude/skills/list-skills/.artifact`.
+
+Use whichever artifact tool this session has: the `Artifact` tool (`publish` with `file_path`, plus `url` to update) or the claude-artifacts MCP (`publish_files` with `slug` + `base_version` to update).
+
+## 5. Reply
+
+Two lines max: the link, and what changed (e.g. `Updated: 118 skills, 3 new: era-build, era-pr-ready, era-unslop`). For "what changed", compare against the skill names in the artifact before you republish, if you read it.
