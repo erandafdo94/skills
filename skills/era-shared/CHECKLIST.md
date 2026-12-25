@@ -1,12 +1,12 @@
 # Review checklist
 
-Shared by `era-pr-ready` (applied to a diff), `era-codebase-check` (applied to the whole repo) and `era-ship`. `CONVENTIONS.md` and the ADRs override any item here.
+Shared by `era-codebase-check` and `era-ship`; `era-pr-ready` uses the same severities. `CONVENTIONS.md` and the ADRs override any item here.
 
 ## Severity
 
-- **Blocker**: a breaking change, wrong behaviour, data loss or corruption, a security hole, a broken gate, or a breach of a `CONVENTIONS.md` rule or an ADR. A breaking change breaks what clients or production rely on: a removed or renamed API field or endpoint, a changed response shape, a destructive migration, or a renamed config key with no fallback.
-- **Should fix**: a real cost later (maintainability, performance at expected scale, a missing test on a risky path), but safe to merge.
-- **Nit**: style or taste, fine to merge as is. Never more than five; drop the rest.
+- **Critical**: breaks production. A crash, wrong result, data loss, security hole, breaking API or schema change, or a failing build or test.
+- **Major**: a real bug in some cases, a breach of a `CONVENTIONS.md` rule or ADR, a risky path with no test, or a performance problem at expected load.
+- **Minor**: naming, style, small cleanups. Fine to merge. Never more than five; drop the rest.
 
 ## Correctness and failure modes
 - The code does what the task or issue asked; nothing is missing or extra.
