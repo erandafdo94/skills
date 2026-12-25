@@ -16,6 +16,9 @@ Every rule is one line plus its reason. Rules are positive ("Return `Result<T>` 
 {The pattern in one or two lines. Point to the ADRs.}
 - Dependency direction: {for example, Api → Application → Domain; Infrastructure → Application}.
 
+## Branches
+- Feature branches come from `{branch}`; PRs target `{branch}`. Why: {for example, `main` is production}.
+
 ## Rules
 - {Rule}. Why: {reason}.
 

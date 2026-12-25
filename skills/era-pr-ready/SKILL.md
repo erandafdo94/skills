@@ -9,9 +9,18 @@ Decide whether this branch is ready for a PR, and say what blocks it if not. The
 
 ## 1. Pin the diff
 
-The base is the user's argument, or the repo's default branch (`git symbolic-ref refs/remotes/origin/HEAD`, else `main`). The diff is `git diff <base>...HEAD` plus uncommitted and untracked changes.
+Review only the code written on this branch: its commits plus uncommitted and untracked changes. The base is the branch this one was cut from, taken from the first source that gives one:
 
-Fail here, with the reason, if the base does not resolve or the diff is empty.
+1. The user's argument.
+2. The open PR's base (`gh pr view --json baseRefName`).
+3. The `## Branches` section of `CONVENTIONS.md`: the branch feature branches come from.
+4. The user. Ask which branch this one was cut from, and recommend the closest parent: after `git fetch`, whichever of `origin/dev`, `origin/develop`, `origin/main` and `origin/master` exists and has the fewest commits in `git rev-list --count $(git merge-base <candidate> HEAD)..HEAD`. Never pick a base without asking.
+
+When the user had to answer, offer to add their answer to `CONVENTIONS.md` as a `## Branches` section, so the next run does not ask.
+
+The diff is `git diff <base>...HEAD` plus uncommitted and untracked changes.
+
+Done when the base resolves, the commits in `git log <base>..HEAD` are all this branch's own work, and the diff is non-empty. Fail with the reason otherwise.
 
 When `CONVENTIONS.md` or the ADRs are missing, review against the checklist and the patterns of the surrounding code.
 
@@ -70,6 +79,7 @@ The report fits in about 15 lines; the reviewers' findings stay out of it until 
 ```md
 ## PR ready: {score}%. {one plain sentence: what would go wrong in production, or why it is safe}
 
+Base: {base} ({argument | PR base | CONVENTIONS.md | you})
 Gates: {all pass | all pass except X, Y}
 
 Blockers

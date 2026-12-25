@@ -6,7 +6,7 @@ Ten Claude Code skills for how I build .NET and React systems. Every skill runs 
 
 ```mermaid
 flowchart TD
-  setup["<b>/era-codebase-setup</b><br/>stack, analyzers, test projects<br/>writes CONVENTIONS.md"]
+  setup["<b>/era-init</b><br/>reads the repo, asks you<br/>writes CONVENTIONS.md"]
   research[["<b>7 research lenses</b><br/>books · docs · practitioners<br/>companies at scale · papers<br/>reference repos · the case against"]]
   arch["<b>/era-architect</b><br/>grills the forces, compares patterns<br/>teaches the pick, writes an ADR"]
   build["<b>/era-build</b><br/>lists failure modes<br/>builds test first"]
@@ -45,7 +45,7 @@ flowchart TD
 
 | Skill | What it does |
 |---|---|
-| [`/era-codebase-setup`](../skills/era-codebase-setup/SKILL.md) | Detects the stack, proposes layout, analyzers and test projects, asks before installing, writes `CONVENTIONS.md` |
+| [`/era-init`](../skills/era-init/SKILL.md) | Reads the repo, asks about branches, commands and rules one section at a time, writes `CONVENTIONS.md`; changes no code |
 | [`/era-architect`](../skills/era-architect/SKILL.md) | Grills the requirement for the forces that decide the design, runs 7 research lenses in parallel, compares 2 or 3 patterns with the simplest always included, teaches the pick, lists tasks, offers an ADR |
 | [`/era-build`](../skills/era-build/SKILL.md) | Copies the shape of the closest existing feature, lists failure modes, builds test first |
 | [`era-unslop`](../skills/era-unslop/SKILL.md) | Strips narrating comments, dead code, needless null checks and one-use interfaces from the diff |

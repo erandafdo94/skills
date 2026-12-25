@@ -10,7 +10,7 @@ The era skills form one flow; see [docs/era-flow.md](docs/era-flow.md).
 - [era-architect](skills/era-architect/SKILL.md): Turn a requirement into an architecture pattern, teach it, and list the tasks.
 - [era-build](skills/era-build/SKILL.md): Implement one task test first, listing how it could fail first.
 - [era-codebase-check](skills/era-codebase-check/SKILL.md): Clean-code audit of the repo, ranked by impact.
-- [era-codebase-setup](skills/era-codebase-setup/SKILL.md): Set up a .NET or React repo with tests and conventions.
+- [era-init](skills/era-init/SKILL.md): Set up a new or existing repo for the era skills by writing CONVENTIONS.md.
 - [era-debug](skills/era-debug/SKILL.md): Find and fix a bug's root cause, with a regression test.
 - [era-help](skills/era-help/SKILL.md): List the era skills and suggest one.
 - [era-pr-ready](skills/era-pr-ready/SKILL.md): Review the branch and score its PR readiness, 0% to 100%.
