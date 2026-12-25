@@ -9,12 +9,12 @@ Show the user this table. If they described what they are about to do, recommend
 
 | Skill | Use it when |
 |---|---|
-| `/era-init` | Setting up a new or existing repo for the era skills: writes `CONVENTIONS.md`, changes no code |
+| `/era-init` | Starting a new repo (scaffolds clean architecture) or setting up an existing one: writes `CONVENTIONS.md` |
 | `/era-architect` | A requirement needs a design decision: which pattern, which trade-off |
-| `/era-build` | You have one task to implement |
+| `/era-build` | You have a requirement to build, with tests |
 | `/era-debug` | Something is broken or slow |
 | `/era-unslop` | AI-written code needs cleaning before review |
-| `/era-pr-ready` | Your branch is done and you want a PR-readiness score (0% breaking to 100% clean) |
+| `/era-pr-ready` | Your branch is done: critical, major and minor issues, and whether it is PR-ready |
 | `/era-ship` | The PR is approved and you want a safe release plan, or to verify a deploy |
 | `/era-codebase-check` | You want a health audit of the whole repo |
 | `/era-agent-docs` | You are writing or editing a skill, `CLAUDE.md` or `AGENTS.md` |
