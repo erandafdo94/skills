@@ -13,7 +13,7 @@ The era skills form one flow; see [docs/era-flow.md](docs/era-flow.md).
 - [era-codebase-setup](skills/era-codebase-setup/SKILL.md): Set up a .NET or React repo with tests and conventions.
 - [era-debug](skills/era-debug/SKILL.md): Find and fix a bug's root cause, with a regression test.
 - [era-help](skills/era-help/SKILL.md): List the era skills and suggest one.
-- [era-pr-ready](skills/era-pr-ready/SKILL.md): Review the branch and give a READY or NOT READY verdict.
+- [era-pr-ready](skills/era-pr-ready/SKILL.md): Review the branch and score its PR readiness, 0% to 100%.
 - [era-retro](skills/era-retro/SKILL.md): Turn a session's corrections into lasting rules.
 - [era-ship](skills/era-ship/SKILL.md): Plan a safe release and verify it after deploy.
 - [era-unslop](skills/era-unslop/SKILL.md): Strip AI slop from a code diff.

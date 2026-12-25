@@ -1,6 +1,6 @@
 ---
 name: era-pr-ready
-description: Full code review of the current branch, ending in a READY or NOT READY verdict for opening a PR.
+description: Full code review of the current branch, ending in a PR-readiness score from 0% (breaking) to 100% (no findings).
 disable-model-invocation: true
 argument-hint: "Optional base branch (defaults to main)"
 ---
@@ -38,7 +38,7 @@ Run each and record pass or fail:
 - **Build**: no new warnings.
 - **Format**: `dotnet format --verify-no-changes`, `eslint`, `prettier --check`, whichever apply.
 - **Typecheck**: `tsc --noEmit` for frontend changes.
-- **Tests**: the full suite.
+- **Tests**: the suite as CI runs it, with the same filters and services (such as a test database) the README or CI workflow sets. Tests CI leaves out, such as live integration tests, are no gate.
 - **Vulnerable packages**: `dotnet list package --vulnerable`, `npm audit --omit=dev`, for changed dependencies.
 
 A failing gate is a **blocker**.
@@ -58,31 +58,33 @@ The brief for Spec: "Report (a) requirements the spec asked for that are missing
 
 ## 6. Verdict
 
-**READY** when there are zero blockers. **NOT READY** otherwise. Report in this order:
+Score the branch, and give one plain sentence on why:
+
+- **100%**: no findings.
+- **90%**: nits only; fine to merge as is.
+- **50%**: should-fix items, no blockers.
+- **0%**: any blocker, such as a breaking change or a failing gate.
+
+The report fits in about 15 lines; the reviewers' findings stay out of it until the user asks for details. Report in this form:
 
 ```md
-## {READY | NOT READY}
+## PR ready: {score}%. {one plain sentence: what would go wrong in production, or why it is safe}
 
-**Gates**: build ✓ · format ✓ · types ✓ · tests ✓ · packages ✓ · spec ✓
+Gates: {all pass | all pass except X, Y}
 
-### Blockers
-1. **{short label}**: `file:line`. {problem}. Fix: {fix}.
+Blockers
+1. **{label}**: {what breaks, in under 25 words}. Fix: {fix}. (`file:line`)
 
-### Should fix
-...
-
-### Nits
-...
-
-### Unslop changes
-{the era-unslop report}
+Should fix ({n}): {label}, {label}, ...
+Nits ({n}, fine to merge): {label}, ...
+Unslop: {the era-unslop report, on one line}
 ```
 
-Omit empty sections. Offer to fix the blockers.
+Omit empty lines. Offer to fix the blockers, or the should-fix items when there are no blockers.
 
 ## 7. PR body
 
-When the verdict is READY, offer to write the PR body:
+When the score is 90% or more, offer to write the PR body:
 
 ```md
 ## What

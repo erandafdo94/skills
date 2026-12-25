@@ -4,9 +4,9 @@ Shared by `era-pr-ready` (applied to a diff), `era-codebase-check` (applied to t
 
 ## Severity
 
-- **Blocker**: wrong behaviour, data loss or corruption, a security hole, a broken gate, or a breach of a `CONVENTIONS.md` rule or an ADR.
+- **Blocker**: a breaking change, wrong behaviour, data loss or corruption, a security hole, a broken gate, or a breach of a `CONVENTIONS.md` rule or an ADR. A breaking change breaks what clients or production rely on: a removed or renamed API field or endpoint, a changed response shape, a destructive migration, or a renamed config key with no fallback.
 - **Should fix**: a real cost later (maintainability, performance at expected scale, a missing test on a risky path), but safe to merge.
-- **Nit**: style or taste. Never more than five; drop the rest.
+- **Nit**: style or taste, fine to merge as is. Never more than five; drop the rest.
 
 ## Correctness and failure modes
 - The code does what the task or issue asked; nothing is missing or extra.
