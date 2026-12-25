@@ -13,43 +13,64 @@ Review only the code this branch wrote. The branch is **not ready** while that c
 - **Major**: a real bug in some cases, a breach of a `CONVENTIONS.md` rule or ADR, a risky path with no test, or a performance problem at expected load.
 - **Minor**: naming, style, small cleanups. Fine to merge.
 
+A critical or major finding names a concrete scenario: the input or state, and the wrong outcome. One without a scenario is minor. Why: without that bar, each fresh review finds one more edge case and the verdict never settles.
+
 ## 1. Pin the diff
 
 The base is the first that gives one: the user's argument, the open PR's base (`gh pr view --json baseRefName`), `## Branches` in `CONVENTIONS.md`, or else ask the user. The diff is `git diff <base>...HEAD` plus uncommitted and untracked files.
 
+If this conversation didn't write or discuss the branch's code, or more than one repo has an open branch, name the repo, branch and PR and ask before reviewing. Why: the skill once reviewed another chat's PR by mistake.
+
 Done when the diff is non-empty. Fail with the reason otherwise.
 
-## 2. Run the checks
+## 2. Load the history
+
+The history file is `$(git rev-parse --git-common-dir)/era-reviews/<branch>.md`, outside the working tree so it is never committed. It holds the last reviewed commit and every earlier finding with its status: `open`, `fixed` or `accepted` (a known limit the user chose to keep).
+
+When it exists, the **new code** is `git diff <last reviewed commit>..HEAD`; everything else in the diff was reviewed before.
+
+Done when you know the last reviewed commit and each earlier finding's status, or that there is no history.
+
+## 3. Run the checks
 
 Run the build, the tests and the format check from `## Commands` in `CONVENTIONS.md`, or as CI runs them. Each failure is a critical issue.
 
-## 3. Review
+## 4. Review
 
-Spawn two sub-agents in parallel, in the foreground. Give each the diff command, the path to `CONVENTIONS.md` and the ADRs, the severity list above, and the task the code was built for if you know it.
+Spawn two sub-agents in parallel, in the foreground. Give each the diff command, the path to `CONVENTIONS.md` and the ADRs, the severity section above, the task the code was built for if you know it, and, when there is history, the new-code diff command and the earlier findings with their statuses.
 
 - **Bugs**: "Find every bug the diff adds: wrong logic, unhandled failure cases, security holes, data and migration risks, performance problems, missing tests on risky paths, and anything the task asked for that is missing."
 - **Rules**: "Find every place the diff breaks `CONVENTIONS.md`, an ADR, the dependency direction, or clean code (dead code, duplication, unneeded abstraction, unclear names)."
 
-Both briefs end with: "Report each finding with `file:line`, its severity, what goes wrong in one line, and the fix in one line. Only lines this diff added or changed count; list problems in untouched code separately under 'Existing'. Skip what lint already enforces. Under 400 words."
+With history, both briefs add: "Review the new code in full. In code reviewed before, report only critical issues and regressions the new code caused. Do not report an accepted finding unless the code at its lines changed. Do not re-grade an earlier finding."
 
-## 4. Report
+Both briefs end with: "Report each finding with `file:line`, its severity, the scenario for critical and major ones, what goes wrong in one line, and the fix in one line. Only lines this diff added or changed count; list problems in untouched code separately under 'Existing'. Skip what lint already enforces. Under 400 words."
 
-Merge the findings, drop duplicates, and check each critical and major one yourself against the code before you report it.
+## 5. Report
+
+Merge the findings and drop duplicates. Check each critical and major one yourself against the code and its scenario before you report it. An earlier finding keeps its earlier severity.
 
 ```md
 ## ❌ Not ready: {n} critical, {n} major
 {One plain sentence: what would go wrong in production.}
 
 **Critical**
-1. **{label}**: {what breaks}. Fix: {fix}. (`file:line`)
+1. **{label}** ({new | missed}): {what breaks}. Fix: {fix}. (`file:line`)
 
 **Major**
-1. **{label}**: {what goes wrong}. Fix: {fix}. (`file:line`)
+1. **{label}** ({new | missed}): {what goes wrong}. Fix: {fix}. (`file:line`)
 
 **Minor** ({n}, fine to merge): {label}, {label}
 **Existing** (not from this branch): {label}, {label}
+**Accepted** ({n}, known limits): {label}, {label}
 ```
 
-When there are no critical or major issues, the heading is `## ✅ Ready` with one sentence on why it is safe. Omit empty sections.
+`new` means the finding is in the new code; `missed` means it is in code reviewed before. When there are no critical or major issues, the heading is `## ✅ Ready` with one sentence on why it is safe. Omit empty sections.
 
-Offer to fix the critical and major issues. When ready, offer to write the PR body: what changed, why, how it was tested, and the risk.
+## 6. Save the history
+
+Write the history file: HEAD as the last reviewed commit, earlier findings the new code fixed as `fixed`, and every finding still open.
+
+Offer to fix the critical and major issues, or to accept any of them as known limits; record the user's choice in the history file. When ready, offer to write the PR body: what changed, why, how it was tested, the risk, and the accepted limits.
+
+Done when the history file matches the report.
