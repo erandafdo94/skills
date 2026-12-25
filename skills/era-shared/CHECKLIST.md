@@ -1,6 +1,6 @@
 # Review checklist
 
-Shared by `era-codebase-check` and `era-ship`; `era-pr-ready` uses the same severities. `CONVENTIONS.md` and the ADRs override any item here.
+Shared by `era-codebase-check` and `era-ship`; `era-review` uses the same severities. `CONVENTIONS.md` and the ADRs override any item here.
 
 ## Severity
 

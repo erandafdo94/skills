@@ -69,4 +69,4 @@ Use whichever artifact tool this session has: the `Artifact` tool (`publish` wit
 
 ## 5. Reply
 
-Two lines max: the link, and what changed (e.g. `Updated: 118 skills, 3 new: era-build, era-pr-ready, era-unslop`). For "what changed", compare against the skill names in the artifact before you republish, if you read it.
+Two lines max: the link, and what changed (e.g. `Updated: 118 skills, 3 new: era-build, era-review, era-unslop`). For "what changed", compare against the skill names in the artifact before you republish, if you read it.

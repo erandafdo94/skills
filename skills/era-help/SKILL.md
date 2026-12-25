@@ -14,7 +14,7 @@ Show the user this table. If they described what they are about to do, recommend
 | `/era-build` | You have a requirement to build, with tests |
 | `/era-debug` | Something is broken or slow |
 | `/era-unslop` | AI-written code needs cleaning before review |
-| `/era-pr-ready` | Your branch is done: critical, major and minor issues, and whether it is PR-ready |
+| `/era-review` | Your branch is done: critical, major and minor issues, and whether it is PR-ready |
 | `/era-ship` | The PR is approved and you want a safe release plan, or to verify a deploy |
 | `/era-codebase-check` | You want a health audit of the whole repo |
 | `/era-agent-docs` | You are writing or editing a skill, `CLAUDE.md` or `AGENTS.md` |

@@ -31,4 +31,4 @@ Run `era-unslop` on your changes with the Skill tool. Then run the build, the fu
 
 Done when all three are green with no new warnings. Leave the work uncommitted.
 
-End with 3 lines: what was built, the tests added, and anything the user must decide. Then: "Check it with `/era-pr-ready`."
+End with 3 lines: what was built, the tests added, and anything the user must decide. Then: "Check it with `/era-review`."

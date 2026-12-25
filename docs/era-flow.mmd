@@ -4,7 +4,7 @@ flowchart TD
   arch["<b>/era-architect</b><br/>grills the forces, compares patterns<br/>teaches the pick, writes an ADR"]
   build["<b>/era-build</b><br/>builds the requirement<br/>with tests"]
   unslop["<b>era-unslop</b><br/>strips AI slop from the diff"]
-  pr["<b>/era-pr-ready</b><br/>checks + 2 parallel reviewers<br/>critical · major · minor"]
+  pr["<b>/era-review</b><br/>checks + 2 parallel reviewers<br/>critical · major · minor"]
   ship["<b>/era-ship</b><br/>deploy order, what to watch<br/>rollback, verify after deploy"]
 
   setup --> arch --> build --> unslop --> pr --> ship

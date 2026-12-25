@@ -1,5 +1,5 @@
 ---
-name: era-pr-ready
+name: era-review
 description: Review the code written on this branch for critical, major and minor issues, and say whether it is ready for a PR.
 disable-model-invocation: true
 argument-hint: "Optional base branch"

@@ -11,7 +11,7 @@ flowchart TD
   arch["<b>/era-architect</b><br/>grills the forces, compares patterns<br/>teaches the pick, writes an ADR"]
   build["<b>/era-build</b><br/>builds the requirement<br/>with tests"]
   unslop["<b>era-unslop</b><br/>strips AI slop from the diff"]
-  pr["<b>/era-pr-ready</b><br/>checks + 2 parallel reviewers<br/>critical · major · minor"]
+  pr["<b>/era-review</b><br/>checks + 2 parallel reviewers<br/>critical · major · minor"]
   ship["<b>/era-ship</b><br/>deploy order, what to watch<br/>rollback, verify after deploy"]
 
   setup --> arch --> build --> unslop --> pr --> ship
@@ -49,7 +49,7 @@ flowchart TD
 | [`/era-architect`](../skills/era-architect/SKILL.md) | Grills the requirement for the forces that decide the design, runs 7 research lenses in parallel, compares 2 or 3 patterns with the simplest always included, teaches the pick, lists tasks, offers an ADR |
 | [`/era-build`](../skills/era-build/SKILL.md) | Copies the shape of the closest existing feature, builds the requirement with tests, runs unslop |
 | [`era-unslop`](../skills/era-unslop/SKILL.md) | Strips narrating comments, dead code, needless null checks and one-use interfaces from the diff |
-| [`/era-pr-ready`](../skills/era-pr-ready/SKILL.md) | Build, test and format checks, then 2 parallel reviewers (bugs, rules); not ready while the branch's own code has a critical or major issue |
+| [`/era-review`](../skills/era-review/SKILL.md) | Build, test and format checks, then 2 parallel reviewers (bugs, rules); not ready while the branch's own code has a critical or major issue |
 | [`/era-ship`](../skills/era-ship/SKILL.md) | Release plan: deploy order, signals to watch, rollback; `verify` checks the signals after deploy |
 | [`/era-debug`](../skills/era-debug/SKILL.md) | Red reproduction, ranked hypotheses, root cause, regression test |
 | [`/era-codebase-check`](../skills/era-codebase-check/SKILL.md) | Whole-repo audit for drift, ranked by impact and fix cost |
