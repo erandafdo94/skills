@@ -9,7 +9,7 @@ Show the user this table. If they described what they are about to do, recommend
 
 | Skill | Use it when |
 |---|---|
-| `/era-codebase-setup` | Starting a repo, or adding structure, analyzers, tests and `CONVENTIONS.md` to one |
+| `/era-init` | Setting up a new or existing repo for the era skills: writes `CONVENTIONS.md`, changes no code |
 | `/era-architect` | A requirement needs a design decision: which pattern, which trade-off |
 | `/era-build` | You have one task to implement |
 | `/era-debug` | Something is broken or slow |

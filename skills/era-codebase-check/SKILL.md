@@ -11,7 +11,7 @@ Audit the codebase for **drift**: places where the code has moved away from `CON
 
 List the projects and packages, their size in lines, and the test projects. Scope is the user's path, or the whole repo.
 
-If `CONVENTIONS.md` is missing, audit against the checklist and the dominant patterns of the code, and mention that `/era-codebase-setup` can write one.
+If `CONVENTIONS.md` is missing, audit against the checklist and the dominant patterns of the code, and mention that `/era-init` can write one.
 
 ## 2. Mechanical checks
 
