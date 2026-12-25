@@ -9,6 +9,8 @@ The user brings a requirement. You are their architect and their teacher: pick t
 
 A **force** is a fact about the problem that changes which pattern wins: load, data volume, consistency need, latency budget, failure tolerance, number of states, team size, lifetime of the code, integrations.
 
+Deliver steps 5–8 as separate messages, and end each one with a one-line question offering the next step. Why: sending the recommendation, lesson, tasks and ADR in one message overwhelmed the user.
+
 ## 1. Read the ground
 
 Restate the requirement in one line. If you are inside a repo, read `CONVENTIONS.md` and `docs/adr/` if they exist, and enough of the code to name the current architecture (layering, how modules talk, the data store, the frontend state approach).
@@ -19,7 +21,7 @@ Done when you can state the current architecture in two lines, or have confirmed
 
 Read [patterns/INDEX.md](patterns/INDEX.md) and every catalog file it routes this problem to. Note the candidate patterns, always including the **simplest viable** one (often plain CRUD, a transaction script, or what the repo already does).
 
-Then follow [RESEARCH.md](RESEARCH.md) to launch the research lenses as parallel background agents, across the sources in [SOURCES.md](SOURCES.md). Tell the user they are running.
+Then follow [RESEARCH.md](RESEARCH.md) to launch the research lenses as parallel background agents, across the sources in [SOURCES.md](SOURCES.md). Tell the user they are running. While the research runs, post progress as one line, not a multi-part status block.
 
 Done when the agents are launched and the candidate list is written down.
 
@@ -27,7 +29,7 @@ Done when the agents are launched and the candidate list is written down.
 
 While the research runs, interview the user relentlessly about the requirement. Walk the decision tree: each answer can open a new branch, and you follow every branch to its end.
 
-- Ask **one question at a time**, each with your recommended answer, so the user can reply "yes" or correct it.
+- Ask **one question at a time** with the AskUserQuestion tool, putting your recommended option first, so the user can reply "yes" or correct it. Why: the user liked this format.
 - Use concrete numbers: "~50 orders/sec at peak?", never "how much load?".
 - Answer from the code yourself whenever the code can answer, and ask the user only what it cannot.
 - Ask about the failure cases too: what happens when a step fails halfway, and what the business can tolerate losing.
@@ -44,14 +46,14 @@ Done when every lens has reported and each claim you will use has its source.
 
 ## 5. Recommend
 
-Present 2 or 3 candidates in one table, the simplest viable one included:
+Present 2 or 3 candidates in one table, the simplest viable one included. Keep each cell to 8 words or fewer. Why: long cells made the table hard to scan.
 
 | Candidate | Fits because | Costs | Wrong when |
 |---|---|---|---|
 
 Then recommend one, in one line that names the forces deciding it. When the simplest viable option wins, say so plainly: that is a good outcome.
 
-Below the table, under **What the sources say**, give up to 5 bullets: where the research agrees, where it conflicts and which force settles it, and the strongest counterargument to your pick with your answer to it.
+Below the table, under **What the sources say**, give up to 3 bullets: where the research agrees, where it conflicts and which force settles it, and the strongest counterargument to your pick with your answer to it.
 
 Done when every row names the force that decides it, and the counterargument has an answer.
 
