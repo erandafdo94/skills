@@ -25,11 +25,13 @@ Done when the diff is non-empty. Fail with the reason otherwise.
 
 ## 2. Load the history
 
-The history file is `$(git rev-parse --git-common-dir)/era-reviews/<branch>.md`, outside the working tree so it is never committed. It holds the last reviewed commit and every earlier finding with its status: `open`, `fixed` or `accepted` (a known limit the user chose to keep).
+The history file is `$(git rev-parse --git-common-dir)/era-reviews/<branch>.md`, outside the working tree so it is never committed. `<branch>` is the open PR's head branch: the PR whose head commit is HEAD or whose head branch is this branch's upstream (`gh pr list --state open --json number,headRefName,headRefOid`). With no PR, it is the current branch. Why: a worktree's local branch can differ from the branch it pushes to, and the history would then be missed.
 
-When it exists, the **new code** is `git diff <last reviewed commit>..HEAD`; everything else in the diff was reviewed before.
+The file holds the PR number, the last reviewed commit and every earlier finding with its status: `open`, `fixed` or `accepted` (a known limit the user chose to keep).
 
-First delete every history file in that folder whose branch is finished: its PR is merged or closed (`gh pr view <branch> --json state`), or the branch is gone both locally and on `origin`. Why: a reused branch name would otherwise inherit an old PR's findings.
+First delete every history file in that folder whose branch is finished: its PR is merged or closed (`gh pr view <branch> --json number,state`), its PR number differs from the one saved, or the branch is gone both locally and on `origin`. Why: a reused branch name would otherwise inherit an old PR's findings.
+
+When the history exists and its last reviewed commit is an ancestor of HEAD (`git merge-base --is-ancestor`), the **new code** is `git diff <last reviewed commit>..HEAD`; everything else in the diff was reviewed before. When it is not an ancestor, as after a rebase or force-push, review the whole diff and keep only the earlier findings' statuses.
 
 Done when finished branches have no history file, and you know the last reviewed commit and each earlier finding's status, or that there is no history.
 
@@ -71,7 +73,7 @@ Merge the findings and drop duplicates. Check each critical and major one yourse
 
 ## 6. Save the history
 
-Write the history file: HEAD as the last reviewed commit, earlier findings the new code fixed as `fixed`, and every finding still open.
+Write the history file: the PR number, HEAD as the last reviewed commit, earlier findings the new code fixed as `fixed`, and every finding still open.
 
 Offer to fix the critical and major issues, or to accept any of them as known limits; record the user's choice in the history file. When ready, offer to write the PR body: what changed, why, how it was tested, the risk, and the accepted limits.
 
