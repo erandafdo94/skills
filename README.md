@@ -17,6 +17,7 @@ The era skills form one flow; see [docs/era-flow.md](docs/era-flow.md).
 - [era-retro](skills/era-retro/SKILL.md): Turn a session's corrections into lasting rules.
 - [era-ship](skills/era-ship/SKILL.md): Plan a safe release and verify it after deploy.
 - [era-unslop](skills/era-unslop/SKILL.md): Strip AI slop from a code diff.
+- [era-update](skills/era-update/SKILL.md): Update the local skills to the latest from this repo.
 - [list-skills](skills/list-skills/SKILL.md): Build or refresh a searchable, categorized "My skills" artifact page.
 - [teach-adhd](skills/teach-adhd/SKILL.md): Teach a topic over many sessions with short, ADHD-friendly lessons.
 
