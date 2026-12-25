@@ -29,7 +29,9 @@ The history file is `$(git rev-parse --git-common-dir)/era-reviews/<branch>.md`,
 
 When it exists, the **new code** is `git diff <last reviewed commit>..HEAD`; everything else in the diff was reviewed before.
 
-Done when you know the last reviewed commit and each earlier finding's status, or that there is no history.
+First delete every history file in that folder whose branch is finished: its PR is merged or closed (`gh pr view <branch> --json state`), or the branch is gone both locally and on `origin`. Why: a reused branch name would otherwise inherit an old PR's findings.
+
+Done when finished branches have no history file, and you know the last reviewed commit and each earlier finding's status, or that there is no history.
 
 ## 3. Run the checks
 
