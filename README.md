@@ -6,6 +6,7 @@ The era skills form one flow; see [docs/era-flow.md](docs/era-flow.md).
 
 
 - [doop-to-code](skills/doop-to-code/SKILL.md): Turn a Doop design into working code that matches the design.
+- [era-agent-docs](skills/era-agent-docs/SKILL.md): Write or tighten a skill, CLAUDE.md or AGENTS.md.
 - [era-architect](skills/era-architect/SKILL.md): Turn a requirement into an architecture pattern, teach it, and list the tasks.
 - [era-build](skills/era-build/SKILL.md): Implement one task test first, listing how it could fail first.
 - [era-codebase-check](skills/era-codebase-check/SKILL.md): Clean-code audit of the repo, ranked by impact.
@@ -21,6 +22,5 @@ The era skills form one flow; see [docs/era-flow.md](docs/era-flow.md).
 
 ## Bookmarks
 
+- [mattpocock-skills: writing-for-agents](https://github.com/mattpocock/skills): Matt Pocock's reference on writing skills and agent docs. `era-agent-docs` is our own take on it.
 - [mattpocock/skills `teach`](https://github.com/mattpocock/skills): The original teach skill that `teach-adhd` is adapted from.
-
-Bookmarks aren’t installed skills.

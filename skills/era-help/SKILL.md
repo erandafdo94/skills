@@ -17,6 +17,7 @@ Show the user this table. If they described what they are about to do, recommend
 | `/era-pr-ready` | Your branch is done and you want a READY or NOT READY verdict |
 | `/era-ship` | The PR is approved and you want a safe release plan, or to verify a deploy |
 | `/era-codebase-check` | You want a health audit of the whole repo |
+| `/era-agent-docs` | You are writing or editing a skill, `CLAUDE.md` or `AGENTS.md` |
 | `/era-retro` | At the end of a session, to turn corrections into rules |
 
 Every skill runs on its own. None needs another to have run first.

@@ -54,6 +54,7 @@ flowchart TD
 | [`/era-debug`](../skills/era-debug/SKILL.md) | Red reproduction, ranked hypotheses, root cause, regression test |
 | [`/era-codebase-check`](../skills/era-codebase-check/SKILL.md) | Whole-repo audit for drift, ranked by impact and fix cost |
 | [`/era-retro`](../skills/era-retro/SKILL.md) | Turns the session's corrections into rules in `CONVENTIONS.md`, ADRs, `CLAUDE.md` or the skills |
+| [`era-agent-docs`](../skills/era-agent-docs/SKILL.md) | Shapes a skill or `CLAUDE.md` into steps and reference, sharpens pointers and done checks, prunes no-ops and duplicates |
 | [`/era-help`](../skills/era-help/SKILL.md) | Lists the skills and suggests one for what you are doing |
 
 [`era-shared`](../skills/era-shared/README.md) is not a skill. It holds the review checklist, the failure-mode categories and the licence list that several skills read.
