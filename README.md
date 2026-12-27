@@ -12,6 +12,7 @@ The era skills form one flow; see [docs/era-flow.md](docs/era-flow.md).
 - [era-codebase-check](skills/era-codebase-check/SKILL.md): Clean-code audit of the repo, ranked by impact.
 - [era-init](skills/era-init/SKILL.md): Scaffold a new repo in clean architecture, or set up an existing one, and write CONVENTIONS.md.
 - [era-debug](skills/era-debug/SKILL.md): Find and fix a bug's root cause, with a regression test.
+- [era-grill](skills/era-grill/SKILL.md): Grill a blurry requirement into a spec that era-build can read.
 - [era-help](skills/era-help/SKILL.md): List the era skills and suggest one.
 - [era-review](skills/era-review/SKILL.md): Review the branch for critical, major and minor issues; not ready while any critical or major remain.
 - [era-retro](skills/era-retro/SKILL.md): Turn a session's corrections into lasting rules.

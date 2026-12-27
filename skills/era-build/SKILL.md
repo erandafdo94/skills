@@ -2,7 +2,7 @@
 name: era-build
 description: Build a requirement in the repo with tests, following CONVENTIONS.md and the patterns the code already uses.
 disable-model-invocation: true
-argument-hint: "What to build"
+argument-hint: "What to build, or a spec file in docs/specs/"
 ---
 
 Build the requirement so it fits the repo as if its original authors wrote it. Fit beats cleverness: copy the shape of the closest existing feature.
@@ -11,7 +11,9 @@ Build the requirement so it fits the repo as if its original authors wrote it. F
 
 Read `CONVENTIONS.md`, the ADRs in `docs/adr/` that touch this area, and the closest existing feature. Without `CONVENTIONS.md`, the existing code is the convention.
 
-If the requirement is unclear, ask, one question at a time, each with your recommended answer. Otherwise go straight to building.
+When the argument is a spec file, or a spec in `docs/specs/` covers the requirement, its `## Behaviour`, `## Edge cases` and `## Done when` are the requirement. If its `## Open questions` has items, stop and recommend `/era-grill`.
+
+If the requirement is unclear, ask, one question at a time, each with your recommended answer. If it is too blurry to build, recommend `/era-grill`. Otherwise go straight to building.
 
 Done when you can name the existing file you will copy the shape of for each thing you add, or say none exists.
 

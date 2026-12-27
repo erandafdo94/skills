@@ -13,7 +13,7 @@ Deliver steps 5–8 as separate messages, and end each one with a one-line quest
 
 ## 1. Read the ground
 
-Restate the requirement in one line. If you are inside a repo, read `CONVENTIONS.md` and `docs/adr/` if they exist, and enough of the code to name the current architecture (layering, how modules talk, the data store, the frontend state approach).
+Restate the requirement in one line. If the argument is a spec in `docs/specs/`, read it: its behaviour and edge cases are settled, so grill only the forces. If you are inside a repo, read `CONVENTIONS.md` and `docs/adr/` if they exist, and enough of the code to name the current architecture (layering, how modules talk, the data store, the frontend state approach).
 
 Done when you can state the current architecture in two lines, or have confirmed there is no repo.
 
