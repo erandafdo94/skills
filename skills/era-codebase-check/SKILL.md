@@ -55,4 +55,4 @@ Show the user, in chat:
 {The remaining findings grouped per area, one line each.}
 ```
 
-Rank by severity first, then by how much code the finding touches, then by lowest fix cost. Offer to write the full report to a file, and to fix the items the user picks here, one at a time: plan it, confirm it, fix it test first, and run the build and tests after each.
+Rank by severity first, then by how much code the finding touches, then by lowest fix cost. Offer to write the full report to a file, and to fix the items the user picks here, one at a time: plan it, confirm it, fix it test first, and run the build and tests after each. Before the first fix, when HEAD is a branch named in `## Branches` in `CONVENTIONS.md` (or `main`, `master`, `dev` or `develop` when that section is missing), propose a `refactor/<slug>` branch from the feature base, ask, and create it.

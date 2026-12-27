@@ -84,6 +84,8 @@ Then compare 2 or 3 candidates in one table, the simplest viable one included. K
 
 Below the table, under **What the sources say**, give up to 3 bullets: where the research agrees, where it conflicts and which force settles it, and the strongest counterargument to your pick with your answer to it.
 
+When step 4 was skipped, the section is one line saying why, plus the strongest counterargument and your answer.
+
 Done when the three lead lines make sense to someone who knows none of the library names, and the counterargument has an answer.
 
 ## 6. Teach

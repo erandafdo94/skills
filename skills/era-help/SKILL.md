@@ -25,7 +25,7 @@ Show the user this table. If they described what they are about to do, recommend
 Work that is not a feature or a bug:
 
 - **Large refactor, migration or upgrade**: `/era-architect` to plan it, then `/era-build` one task at a time.
-- **Hotfix**: cut a `hotfix/` branch from the production branch, then `/era-debug` and `/era-review`.
+- **Hotfix**: `/era-debug` (it cuts the `hotfix/` branch), then `/era-review` and `/era-ship`.
 - **Spans several repos**: `/era-architect` plans every repo; `/era-build` builds them one at a time, contract side first.
 
 Every skill runs on its own. None needs another to have run first.

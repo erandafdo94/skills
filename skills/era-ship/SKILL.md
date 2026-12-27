@@ -2,12 +2,12 @@
 name: era-ship
 description: Plan a safe release of a branch or PR (deploy order, flags, what to watch, how to roll back), and verify it after deploy.
 disable-model-invocation: true
-argument-hint: "Branch or PR, or 'verify' after deploying"
+argument-hint: "Branch or PR, or 'verify <PR>' after deploying"
 ---
 
 Get the change into production without an incident. The output is a **release plan**: every risky part of the change gets a deploy order, a signal to watch and a rollback.
 
-When the argument is `verify`, skip to step 6.
+When the argument is `verify`, skip to step 6. The PR is the one named after `verify`; without one, list your recently merged PRs (`gh pr list --state merged --author @me --limit 5`) and ask which one was deployed.
 
 ## 1. Pin the change
 
@@ -66,6 +66,6 @@ Ask, then add it to the PR body as a `## Rollout` section. Why: `verify` runs in
 
 ## 6. Verify after deploy
 
-Read the `## Rollout` section from the PR body (`gh pr view --json body`). If there is none, run steps 1 to 4 first. Run its watch queries through the connected tool, comparing the window before the deploy with the window after it. If no tool is connected, give the user the queries to run and wait for the numbers.
+Read the `## Rollout` section from that PR's body (`gh pr view <PR> --json body`). If there is none, run steps 1 to 4 first. Run its watch queries through the connected tool, comparing the window before the deploy with the window after it. If no tool is connected, give the user the queries to run and wait for the numbers.
 
 Report each signal as ✓ (within threshold) or ✗ (breached, with the numbers). Recommend a rollback when any ✗ matches the rollback trigger.

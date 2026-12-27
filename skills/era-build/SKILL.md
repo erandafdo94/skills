@@ -11,6 +11,8 @@ Build the requirement so it fits the repo as if its original authors wrote it. F
 
 Read `CONVENTIONS.md`, the ADRs in `docs/adr/` that touch this area, and the closest existing feature. Without `CONVENTIONS.md`, the existing code is the convention.
 
+Check the branch before changing code. When HEAD is a branch named in `## Branches` in `CONVENTIONS.md` (or `main`, `master`, `dev` or `develop` when that section is missing), propose a branch name and its base, ask, and create it. Why: work built on `dev` lands on `dev`, and `/era-review` then finds nothing to review. A feature branch (`feat/<slug>`) comes from the feature base.
+
 When the argument is a spec file, or a spec in `docs/specs/` covers the requirement, its `## Behaviour`, `## Edge cases` and `## Done when` are the requirement. If its `## Open questions` has items, stop and recommend `/era-grill`.
 
 When the argument is a plan in `docs/specs/` (`<name>/plan.md` or `<name>.plan.md`), or a task from one, the task's line and done criterion are the requirement, and the plan's design is settled. Build the first task not yet marked done, unless the user names another, and mark it done in the plan when step 3 is green. When the working tree still holds uncommitted work from an earlier task, stop and ask the user to review and commit it first. Why: stacking tasks uncommitted mixes them into one review.
@@ -24,8 +26,6 @@ If the requirement needs a design choice nobody has made (a new pattern, a new c
 When the requirement spans repos (for example a backend and a mobile app), read each repo's `CONVENTIONS.md`, and build one repo at a time in dependency order: the side that defines the contract (the API) first, its consumers after. Each repo gets its own branch.
 
 When the area has no tests at all, propose the smallest test setup that fits the stack and the repo (one test project or folder, its runner, one real test), ask, and add it before building. Why: test-first needs somewhere to put the first test.
-
-Check the branch before changing code. When HEAD is a branch named in `## Branches` in `CONVENTIONS.md` (or `main`, `master`, `dev` or `develop` when that section is missing), propose a branch name and its base, ask, and create it. Why: work built on `dev` lands on `dev`, and `/era-review` then finds nothing to review. A feature branch (`feat/<slug>`) comes from the feature base.
 
 Otherwise go straight to building.
 
