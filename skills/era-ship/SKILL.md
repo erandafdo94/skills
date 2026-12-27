@@ -11,7 +11,7 @@ When the argument is `verify`, skip to step 6.
 
 ## 1. Pin the change
 
-The diff between the branch or PR and its base (`git diff <base>...HEAD`, or `gh pr diff`). The base is the first that gives one: the user's argument, the PR's base (`gh pr view --json baseRefName`), `## Branches` in `CONVENTIONS.md`, or else ask the user. Read `CONVENTIONS.md` and `docs/adr/` if they exist, and any deploy docs or pipeline files (`.github/workflows`, `azure-pipelines.yml`, `Dockerfile`, infrastructure code) to learn how this repo deploys.
+The diff between the branch or PR and its base (`git diff <base>...HEAD`, or `gh pr diff`). The base is the first that gives one: the user's argument, the PR's base (`gh pr view --json baseRefName`), the base `## Branches` in `CONVENTIONS.md` gives for this branch's kind (a hotfix when its name starts with `hotfix/` or it was cut from the production branch, otherwise a feature), or else ask the user. Read `CONVENTIONS.md` and `docs/adr/` if they exist, and any deploy docs or pipeline files (`.github/workflows`, `azure-pipelines.yml`, `Dockerfile`, infrastructure code) to learn how this repo deploys.
 
 Done when you can state how the repo deploys in one line ("GitHub Actions builds an image and deploys to Azure Container Apps, staging then production").
 

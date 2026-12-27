@@ -29,7 +29,7 @@ Follow [CONVENTIONS-FORMAT.md](CONVENTIONS-FORMAT.md).
 
 - **New repo**: the rules come from the scaffold you just built.
 - **Existing repo**: read the code, config and CI, and propose only rules the code already follows. Keep every rule an existing `CONVENTIONS.md` has.
-- **Branches**: always ask which branch feature branches come from, with your best guess as the recommended answer.
+- **Branches**: always ask which branch feature branches come from and which branch hotfixes come from, with your best guess as the recommended answer for each.
 
 Show the draft and let the user edit it, then write it. Add this line to `CLAUDE.md`, or to `AGENTS.md` when only that exists, creating `CLAUDE.md` if neither does:
 

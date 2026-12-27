@@ -11,7 +11,7 @@ Severities are **critical**, **major** and **minor**, as defined in [CHECKLIST.m
 
 ## 1. Pin the diff
 
-The base is the first that gives one: the user's argument, the open PR's base (`gh pr view --json baseRefName`), `## Branches` in `CONVENTIONS.md`, or else ask the user. The diff is `git diff <base>...HEAD` plus uncommitted and untracked files.
+The base is the first that gives one: the user's argument, the open PR's base (`gh pr view --json baseRefName`), the base `## Branches` in `CONVENTIONS.md` gives for this branch's kind (a hotfix when its name starts with `hotfix/` or it was cut from the production branch, otherwise a feature), or else ask the user. The diff is `git diff <base>...HEAD` plus uncommitted and untracked files.
 
 If this conversation didn't write or discuss the branch's code, or more than one repo has an open branch, name the repo, branch and PR and ask before reviewing. Why: the skill once reviewed another chat's PR by mistake.
 
@@ -31,7 +31,7 @@ Done when finished branches have no history file, and you know the last reviewed
 
 ## 3. Find the spec
 
-The spec is what the branch was asked to do. Take it from the first that gives one: this conversation, a file in `docs/specs/` that matches the branch or the change, an issue referenced in the branch name or commits (`gh issue view`), or the open PR's body.
+The spec is what the branch was asked to do. Take it from the first that gives one: this conversation, a file in `docs/specs/` that matches the branch or the change, an issue or ticket referenced in the branch name, commits or conversation, or the open PR's body. Fetch a ticket with `gh issue view` for GitHub, or with the tracker's connected tool or CLI; if neither works, ask the user to paste it.
 
 Done when you have the spec, or have noted that none exists.
 
@@ -44,7 +44,7 @@ Run the build, the tests and the format check from `## Commands` in `CONVENTIONS
 Spawn two sub-agents in parallel, in the foreground. Give each the diff command, the path to `CONVENTIONS.md` and the ADRs, the path to [CHECKLIST.md](../era-shared/CHECKLIST.md) with the sections it owns, the spec from step 3, and, when there is history, the new-code diff command and the earlier findings with their statuses.
 
 - **Bugs** owns the checklist's Correctness and failure modes, Tests, Security, Performance, Observability, and Data and migrations: "Apply every item in your sections to every hunk. Also report anything the spec asked for that is missing or wrong."
-- **Rules** owns Design and the stack sections (.NET, React): "Find every place the diff breaks `CONVENTIONS.md`, an ADR, the dependency direction, or an item in your sections."
+- **Rules** owns Design and the stack sections (.NET, React, Other stacks): "Find every place the diff breaks `CONVENTIONS.md`, an ADR, the dependency direction, or an item in your sections."
 
 With history, both briefs add: "Review the new code in full. In code reviewed before, report only critical issues and regressions the new code caused. Do not report an accepted finding unless the code at its lines changed. Do not re-grade an earlier finding."
 

@@ -18,7 +18,7 @@ Done when you can state the symptom in one line with a frequency ("POST /orders 
 Write the smallest reproduction that fails: a test at a public seam (preferred), or a script. Run it and see it fail for the bug's reason.
 
 - **Intermittent bugs**: run the reproduction in a loop and record the failure rate.
-- **Performance**: measure first and set a target number. Use BenchmarkDotNet, `dotnet-counters`, `dotnet-trace`, EF Core query logging, or the React Profiler.
+- **Performance**: measure first and set a target number. Use BenchmarkDotNet, `dotnet-counters`, `dotnet-trace`, EF Core query logging, the React Profiler, or the stack's equivalent profiler.
 
 Done when the reproduction is red reliably, or the failure rate is known. If you cannot reproduce it, add instrumentation (logs, metrics, a trace span) at the suspected path, and tell the user what to capture.
 

@@ -45,6 +45,10 @@ tests/
 - `Api → Application → Domain`; `Infrastructure → Application`.
 - Enforce the direction with project references, plus an architecture test (NetArchTest).
 
+## Other stacks
+
+For a stack without a layout here (Python, Go, Java, React Native), use the same shapes in its idiom: **simple** groups code by feature folder; **clean architecture** keeps the same four layers as packages or modules, with the same dependency rule. Use the stack's standard test runner, linter and formatter.
+
 ## Full stack
 
 Put each app in its own folder (`web/`, `api/`), each with its own layout above. The two apps may use different architectures.

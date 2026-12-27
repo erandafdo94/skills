@@ -15,7 +15,7 @@ Deliver steps 5–8 as separate messages, and end each one with a one-line quest
 
 ## 1. Find the real problem
 
-Read the argument, and the spec, ticket or `docs/specs/` file it names. In a repo, read `CONVENTIONS.md` and `docs/adr/` if they exist, then the code that serves the problem end to end: the callers (how often the client calls, and why), the handlers, and what already exists for it (caches, queues, jobs, retries).
+Read the argument, and the spec, ticket or `docs/specs/` file it names. In each repo the problem touches (a backend and a mobile app are two), read `CONVENTIONS.md` and `docs/adr/` if they exist, then the code that serves the problem end to end: the callers (how often the client calls, and why), the handlers, and what already exists for it (caches, queues, jobs, retries).
 
 A requirement often names a solution ("add a cache", "use Redis", "split into services"). Find the problem under it, and treat the named solution as one candidate, not the answer. When the problem is cost, load or latency, find what drives it, with numbers: who calls, how often, what each call costs.
 
@@ -97,9 +97,22 @@ Teach each unfamiliar term the lesson uses, in a few words, the first time it ap
 
 ## 7. Tasks
 
-List the work as ordered, codeable tasks in chat. Each task is a **vertical slice**: it cuts through every layer it needs and leaves the app working. Give each task one line of what and one line of its done criterion. The first task is the thinnest end-to-end path, a **tracer bullet**. When the problem was cost or load, one task measures it before and after.
+List the work as ordered, codeable tasks. Each task is a **vertical slice**: it cuts through every layer it needs and leaves the app working. Give each task one line of what and one line of its done criterion. The first task is the thinnest end-to-end path, a **tracer bullet**. When the problem was cost or load, one task measures it before and after.
 
-Done when every task has a done criterion and task 1 is the tracer bullet.
+Write them to `docs/specs/<name>/plan.md` (into the spec's folder when the argument was a spec), so a later session can build them. Why: tasks listed only in chat were lost when the session ended.
+
+```md
+# {Plan title}
+
+{One line: the problem. One line: the design. The ADR, if one is written.}
+
+- [ ] 1. {task} ({repo, when there are several}). Done when: {criterion}
+- [ ] 2. ...
+```
+
+When the work spans repos, name the repo on each task and order the tasks so the contract side comes first.
+
+Done when every task has a done criterion, task 1 is the tracer bullet, and `plan.md` matches the tasks shown.
 
 ## 8. Record the decision
 
@@ -113,4 +126,4 @@ Offer an ADR when all three are true: the decision is hard to reverse, a future 
 **Rejected**: {alternative}, because {reason}.
 ```
 
-End by telling the user they can build task 1 with `/era-build`.
+End by telling the user they can build task 1 with `/era-build docs/specs/<name>/plan.md`.

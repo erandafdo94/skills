@@ -18,6 +18,7 @@ Every rule is one line plus its reason. Rules are positive ("Return `Result<T>` 
 
 ## Branches
 - Feature branches come from `{branch}`; PRs target `{branch}`. Why: {for example, `main` is production}.
+- Hotfix branches (`hotfix/...`) come from `{production branch}`; PRs target `{production branch}`, then merge back into `{branch}`.
 
 ## Rules
 - {Rule}. Why: {reason}.

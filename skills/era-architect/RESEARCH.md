@@ -2,7 +2,7 @@
 
 Launch every **lens** below as its own background agent, all at once, so they read in parallel. Run fewer only when the user asks for a quick answer; then run lenses 1, 2 and 6.
 
-Give every agent the same packet: the problem line from step 1, the confirmed forces with the hard constraints first, the surviving candidates from step 3, the stack (.NET / React and versions), and the path to [SOURCES.md](SOURCES.md).
+Give every agent the same packet: the problem line from step 1, the confirmed forces with the hard constraints first, the surviving candidates from step 3, the stack and its versions, and the path to [SOURCES.md](SOURCES.md).
 
 ## The lenses
 
