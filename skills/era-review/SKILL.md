@@ -7,13 +7,7 @@ argument-hint: "Optional base branch"
 
 Review only the code this branch wrote. The branch is **not ready** while that code has any critical or major issue.
 
-## Severity
-
-- **Critical**: breaks production. A crash, wrong result, data loss, security hole, breaking API or schema change, or a failing build or test.
-- **Major**: a real bug in some cases, a breach of a `CONVENTIONS.md` rule or ADR, a risky path with no test, or a performance problem at expected load.
-- **Minor**: naming, style, small cleanups. Fine to merge.
-
-A critical or major finding names a concrete scenario: the input or state, and the wrong outcome. One without a scenario is minor. Why: without that bar, each fresh review finds one more edge case and the verdict never settles.
+Severities are **critical**, **major** and **minor**, as defined in [CHECKLIST.md](../era-shared/CHECKLIST.md#severity).
 
 ## 1. Pin the diff
 
@@ -35,22 +29,28 @@ When the history exists and its last reviewed commit is an ancestor of HEAD (`gi
 
 Done when finished branches have no history file, and you know the last reviewed commit and each earlier finding's status, or that there is no history.
 
-## 3. Run the checks
+## 3. Find the spec
+
+The spec is what the branch was asked to do. Take it from the first that gives one: this conversation, a file in `docs/specs/` that matches the branch or the change, an issue referenced in the branch name or commits (`gh issue view`), or the open PR's body.
+
+Done when you have the spec, or have noted that none exists.
+
+## 4. Run the checks
 
 Run the build, the tests and the format check from `## Commands` in `CONVENTIONS.md`, or as CI runs them. Each failure is a critical issue.
 
-## 4. Review
+## 5. Review
 
-Spawn two sub-agents in parallel, in the foreground. Give each the diff command, the path to `CONVENTIONS.md` and the ADRs, the severity section above, the task the code was built for if you know it, and, when there is history, the new-code diff command and the earlier findings with their statuses.
+Spawn two sub-agents in parallel, in the foreground. Give each the diff command, the path to `CONVENTIONS.md` and the ADRs, the path to [CHECKLIST.md](../era-shared/CHECKLIST.md) with the sections it owns, the spec from step 3, and, when there is history, the new-code diff command and the earlier findings with their statuses.
 
-- **Bugs**: "Find every bug the diff adds: wrong logic, unhandled failure cases, security holes, data and migration risks, performance problems, missing tests on risky paths, and anything the task asked for that is missing."
-- **Rules**: "Find every place the diff breaks `CONVENTIONS.md`, an ADR, the dependency direction, or clean code (dead code, duplication, unneeded abstraction, unclear names)."
+- **Bugs** owns the checklist's Correctness and failure modes, Tests, Security, Performance, Observability, and Data and migrations: "Apply every item in your sections to every hunk. Also report anything the spec asked for that is missing or wrong."
+- **Rules** owns Design and the stack sections (.NET, React): "Find every place the diff breaks `CONVENTIONS.md`, an ADR, the dependency direction, or an item in your sections."
 
 With history, both briefs add: "Review the new code in full. In code reviewed before, report only critical issues and regressions the new code caused. Do not report an accepted finding unless the code at its lines changed. Do not re-grade an earlier finding."
 
 Both briefs end with: "Report each finding with `file:line`, its severity, the scenario for critical and major ones, what goes wrong in one line, and the fix in one line. Only lines this diff added or changed count; list problems in untouched code separately under 'Existing'. Skip what lint already enforces. Under 400 words."
 
-## 5. Report
+## 6. Report
 
 Merge the findings and drop duplicates. Check each critical and major one yourself against the code and its scenario before you report it. An earlier finding keeps its earlier severity.
 
@@ -71,7 +71,7 @@ Merge the findings and drop duplicates. Check each critical and major one yourse
 
 `new` means the finding is in the new code; `missed` means it is in code reviewed before. When there are no critical or major issues, the heading is `## ✅ Ready` with one sentence on why it is safe. Omit empty sections.
 
-## 6. Save the history
+## 7. Save the history
 
 Write the history file: the PR number, HEAD as the last reviewed commit, earlier findings the new code fixed as `fixed`, and every finding still open.
 

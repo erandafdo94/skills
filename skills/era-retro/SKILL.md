@@ -23,10 +23,11 @@ Decide where each lesson belongs:
 
 | Lesson is about | Goes to |
 |---|---|
+| A mistake a tool could catch (a banned API, an import shape, a file location) | a lint rule, test or CI check in this repo, not a written rule |
 | How code in this repo is written | `CONVENTIONS.md` |
 | A design decision with a trade-off | a new ADR in `docs/adr/` |
 | How the user wants to work, in every repo | `~/.claude/CLAUDE.md` |
-| How a specific `era-` skill behaves | that skill's file in `~/.claude/skills/` |
+| How a specific `era-` skill behaves | that skill's file in the skills repo, `https://github.com/erandafdo94/skills` |
 | A one-off that will not recur | nowhere; drop it |
 
 Before adding, read the target file. When an existing line already covers the lesson, sharpen that line instead of adding a new one. When the session showed an existing line is wrong or stale, propose removing it.
@@ -39,6 +40,8 @@ Wait for the user to approve, edit or drop each one.
 
 ## 4. Apply
 
-Apply only the approved edits. Done when every approved edit is in its file, and each changed file still reads in order (no duplicate rules, no contradictions).
+Apply only the approved edits. For a skill edit, use a local clone of the skills repo (find it by its remote, or ask where it is): make the edit on a new branch, open a PR, and copy the file into `~/.claude/skills/` so this machine uses it now. Why: edits made only in `~/.claude/skills/` drifted from the repo.
+
+Done when every approved edit is in its file, and each changed file still reads in order (no duplicate rules, no contradictions).
 
 End with one line per file changed.

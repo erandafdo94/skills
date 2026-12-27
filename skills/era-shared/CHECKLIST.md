@@ -1,12 +1,14 @@
 # Review checklist
 
-Shared by `era-codebase-check` and `era-ship`; `era-review` uses the same severities. `CONVENTIONS.md` and the ADRs override any item here.
+Shared by `era-review` and `era-codebase-check`. `CONVENTIONS.md` and the ADRs override any item here.
 
 ## Severity
 
 - **Critical**: breaks production. A crash, wrong result, data loss, security hole, breaking API or schema change, or a failing build or test.
 - **Major**: a real bug in some cases, a breach of a `CONVENTIONS.md` rule or ADR, a risky path with no test, or a performance problem at expected load.
 - **Minor**: naming, style, small cleanups. Fine to merge. Never more than five; drop the rest.
+
+A critical or major finding names a concrete scenario: the input or state, and the wrong outcome. One without a scenario is minor. Why: without that bar, each fresh review finds one more edge case and the verdict never settles.
 
 ## Correctness and failure modes
 - The code does what the task or issue asked; nothing is missing or extra.

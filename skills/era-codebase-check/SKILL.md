@@ -21,7 +21,7 @@ Run each and record the result:
 - Format check.
 - The full test suite, with coverage if it is configured.
 - Architecture tests, if they exist.
-- Packages: `dotnet list package --vulnerable --include-transitive`, `dotnet list package --outdated`, `npm audit`, `npm outdated`.
+- Packages: the vulnerability and outdated-package audit for each stack in the repo, such as `dotnet list package --vulnerable --include-transitive` and `--outdated`, `npm audit` and `npm outdated`, `pip-audit`, `go list -m -u all`.
 - Licences: flag every package listed in [libraries.md](../era-shared/libraries.md).
 
 ## 3. Audit

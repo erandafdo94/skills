@@ -39,4 +39,4 @@ Follow the rules in CONVENTIONS.md. Respect the decisions in docs/adr/.
 
 Done when every rule has a reason and every command in `## Commands` has run green once.
 
-End with: "Build features with `/era-build`, check them with `/era-review`."
+End with: "Next: `/era-grill` if the requirement is vague, otherwise `/era-architect`, then `/era-build` and `/era-review`."

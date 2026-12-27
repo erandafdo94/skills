@@ -1,6 +1,6 @@
 # The era flow
 
-Eleven Claude Code skills for how I build .NET and React systems. Every skill runs on its own: none needs another to have run first, and none depends on skills from other people. They connect only through files in the repo they work on: `CONVENTIONS.md`, the ADRs in `docs/adr/` and the specs in `docs/specs/`.
+Thirteen Claude Code skills for how I build .NET and React systems. Every skill runs on its own: none needs another to have run first, and none depends on skills from other people. They connect only through files in the repo they work on: `CONVENTIONS.md`, the ADRs in `docs/adr/` and the specs in `docs/specs/`.
 
 ![The era flow](era-flow.png)
 
@@ -9,21 +9,24 @@ flowchart TD
   setup["<b>/era-init</b><br/>scaffolds a new repo or reads an existing one<br/>writes CONVENTIONS.md"]
   research[["<b>7 research lenses</b><br/>books · docs · practitioners<br/>companies at scale · papers<br/>reference repos · the case against"]]
   grill["<b>/era-grill</b><br/>grills a blurry requirement<br/>writes docs/specs/"]
-  arch["<b>/era-architect</b><br/>grills the forces, compares patterns<br/>teaches the pick, writes an ADR"]
-  build["<b>/era-build</b><br/>builds the requirement<br/>with tests"]
-  unslop["<b>era-unslop</b><br/>strips AI slop from the diff"]
+  arch["<b>/era-architect</b><br/>finds the real problem, grills constraints<br/>recommends a design, writes an ADR"]
+  build["<b>/era-build</b><br/>builds the requirement<br/>with tests, runs era-unslop"]
   pr["<b>/era-review</b><br/>checks + 2 parallel reviewers<br/>critical · major · minor"]
   ship["<b>/era-ship</b><br/>deploy order, what to watch<br/>rollback, verify after deploy"]
 
-  setup --> grill --> arch --> build --> unslop --> pr --> ship
+  setup -.->|vague requirement| grill -.-> arch
+  setup --> arch --> build --> pr --> ship
   research -.-> arch
 
   subgraph any["Run any time"]
     direction LR
     debug["<b>/era-debug</b><br/>red repro, root cause<br/>regression test"]
+    unslop["<b>era-unslop</b><br/>strips AI slop<br/>from a diff"]
     check["<b>/era-codebase-check</b><br/>whole-repo audit<br/>ranked by impact"]
     retro["<b>/era-retro</b><br/>session corrections<br/>become rules"]
     help["<b>/era-help</b><br/>which skill<br/>fits now"]
+    docs["<b>/era-agent-docs</b><br/>write or tighten<br/>a skill or CLAUDE.md"]
+    update["<b>/era-update</b><br/>sync local skills<br/>from the repo"]
   end
 
   shared[("<b>Shared through the repo</b><br/>CONVENTIONS.md · docs/adr/ · docs/specs/ · no task state between skills")]
@@ -35,8 +38,8 @@ flowchart TD
   classDef side fill:#ffffff,stroke:#1c1c1a,stroke-width:2px,stroke-dasharray:6 4,color:#1c1c1a
   classDef res fill:#f6e7df,stroke:#b5562f,stroke-width:2px,color:#1c1c1a
   classDef data fill:#e8efe9,stroke:#2f5d50,stroke-width:2px,color:#1c1c1a
-  class setup,grill,arch,build,unslop,pr,ship step
-  class debug,check,retro,help side
+  class setup,arch,build,pr,ship step
+  class grill,debug,unslop,check,retro,help,docs,update side
   class research res
   class shared data
   style any fill:#f7f6f2,stroke:#c9c6bc,stroke-width:1px,color:#6b6a64
