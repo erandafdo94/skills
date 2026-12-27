@@ -11,7 +11,7 @@ Give the repo a `CONVENTIONS.md` the other `era-` skills follow. A new repo also
 
 The repo is **existing** when it has source code; otherwise it is **new**.
 
-For a new repo, the stack comes from the argument. If the argument names no stack, ask what the user is building, then recommend a stack that fits that requirement, with one line on why, and wait for the user to confirm or change it.
+For a new repo, the stack comes from the argument. If the argument names no stack, ask what the user is building, then recommend a stack that fits that requirement, with one line on why, and wait for the user to confirm or change it. Base the recommendation on the requirement, not on languages guessed from other folders or repos. Why: a guessed preference reads as a reason the user never gave.
 
 Done when you know new or existing, and the user has confirmed the stack.
 
