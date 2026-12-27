@@ -37,7 +37,7 @@ Done when you have the spec, or have noted that none exists.
 
 ## 4. Run the checks
 
-Run the build, the tests and the format check from `## Commands` in `CONVENTIONS.md`, or as CI runs them. Each failure is a critical issue.
+Run the build, the tests and the format check from `## Commands` in `CONVENTIONS.md`, or as CI runs them, or else ask the user for them. Each failure is a critical issue.
 
 Done when every check has run and each failure is listed as critical.
 

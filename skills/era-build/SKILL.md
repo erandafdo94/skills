@@ -45,7 +45,7 @@ Done when every behaviour in the requirement, and every failure case that applie
 
 ## 3. Verify and clean
 
-Run `era-unslop` on your changes with the Skill tool. Then run the build, the full test suite and the format check from `## Commands` in `CONVENTIONS.md`, or as CI runs them when that section is missing.
+Run `era-unslop` on your changes with the Skill tool. Then run the build, the full test suite and the format check from `## Commands` in `CONVENTIONS.md`, or as CI runs them when that section is missing, or else ask the user for them.
 
 Done when all three are green with no new warnings. Leave the work uncommitted.
 

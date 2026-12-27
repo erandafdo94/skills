@@ -55,7 +55,7 @@ Name patterns the catalog lacks from your own knowledge, marked **off-catalog**.
 
 Drop each candidate that breaks a hard constraint, and say which constraint.
 
-Done when 3 to 5 candidates survive, each names the force it addresses, and each dropped one names the constraint it breaks.
+Done when 3 to 5 candidates survive, or fewer because the hard constraints ruled the rest out; each survivor names the force it addresses, and each dropped one names the constraint it breaks.
 
 Skip step 4 when one candidate survives, or when the simplest viable one meets every force and adds nothing new to the repo; say so in one line. Why: a small change does not need seven research agents.
 
@@ -77,7 +77,7 @@ Lead with three lines, in plain words, before any table or library name:
 
 When the ticket's goals cannot all be met, put that first, marked ⚠️, with the goal and the reason.
 
-Then compare 2 or 3 candidates in one table, the simplest viable one included. Keep each cell to 8 words or fewer, and explain each term the first time it appears. Why: long cells and unexplained terms made the table hard to follow.
+Then compare 2 or 3 candidates in one table, the simplest viable one included. With fewer survivors, fill the table with the dropped candidates, naming the constraint each breaks under **Wrong when**. Keep each cell to 8 words or fewer, and explain each term the first time it appears. Why: long cells and unexplained terms made the table hard to follow.
 
 | Option | What it does | Costs | Wrong when |
 |---|---|---|---|
@@ -103,7 +103,7 @@ Teach each unfamiliar term the lesson uses, in a few words, the first time it ap
 
 List the work as ordered, codeable tasks. Each task is a **vertical slice**: it cuts through every layer it needs and leaves the app working. Give each task one line of what and one line of its done criterion. The first task is the thinnest end-to-end path, a **tracer bullet**. When the problem was cost or load, one task measures it before and after.
 
-Write them to a plan file, so a later session can build them: `docs/specs/<name>/plan.md` when the spec is a folder, otherwise `docs/specs/<name>.plan.md`. Why: tasks listed only in chat were lost when the session ended.
+Write them to a plan file, so a later session can build them: `docs/specs/<name>/plan.md` when the spec is a folder, otherwise `docs/specs/<name>.plan.md`. With no spec, `<name>` is a short slug of the problem. When the work spans repos, write it in the repo that defines the contract. Why: tasks listed only in chat were lost when the session ended.
 
 ```md
 # {Plan title}
@@ -116,7 +116,7 @@ Write them to a plan file, so a later session can build them: `docs/specs/<name>
 
 When the work spans repos, name the repo on each task and order the tasks so the contract side comes first.
 
-Done when every task has a done criterion, task 1 is the tracer bullet, and `plan.md` matches the tasks shown.
+Done when every task has a done criterion, task 1 is the tracer bullet, and the plan file matches the tasks shown.
 
 ## 8. Record the decision
 
