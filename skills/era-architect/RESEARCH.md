@@ -2,7 +2,7 @@
 
 Launch every **lens** below as its own background agent, all at once, so they read in parallel. Run fewer only when the user asks for a quick answer; then run lenses 1, 2 and 6.
 
-Give every agent the same packet: the requirement in one line, the forces known so far, the candidate patterns from the catalog, the stack (.NET / React and versions), and the path to [SOURCES.md](SOURCES.md).
+Give every agent the same packet: the problem line from step 1, the confirmed forces with the hard constraints first, the surviving candidates from step 3, the stack (.NET / React and versions), and the path to [SOURCES.md](SOURCES.md).
 
 ## The lenses
 
@@ -18,7 +18,7 @@ Each lens goes past its tier when the problem needs it: any high-quality source 
 
 ## The brief for each agent
 
-"Research this from your lens only. Report up to 10 findings. For each finding give: the claim, the source (URL, or book and chapter), the source's date, and which candidate it supports or weakens. Flag every place where sources disagree. End with your lens's verdict in one line. Under 500 words."
+"Research this from your lens only. Report up to 10 findings. For each finding give: the claim, the source (URL, or book and chapter), the source's date, and which candidate it supports or weakens. Flag every place where sources disagree. If your sources solve this problem with a pattern that is not in the candidate list, report it as a **new candidate** with its source. End with your lens's verdict in one line. Under 500 words."
 
 ## Synthesis
 

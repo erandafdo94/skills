@@ -48,7 +48,7 @@ flowchart TD
 |---|---|
 | [`/era-init`](../skills/era-init/SKILL.md) | New repo: scaffolds the stack and architecture you confirm. Every repo: writes `CONVENTIONS.md` |
 | [`/era-grill`](../skills/era-grill/SKILL.md) | Grills a blurry requirement in rounds of up to 3 questions, then writes a spec in `docs/specs/`, split into one file per buildable slice when it is big |
-| [`/era-architect`](../skills/era-architect/SKILL.md) | Grills the requirement for the forces that decide the design, runs 7 research lenses in parallel, compares 2 or 3 patterns with the simplest always included, teaches the pick, lists tasks, offers an ADR |
+| [`/era-architect`](../skills/era-architect/SKILL.md) | Finds the real problem under the request, grills the hard constraints first, generates candidates from every family of solution (off-catalog included), runs 7 research lenses, recommends in plain words, teaches the pick, lists tasks, offers an ADR |
 | [`/era-build`](../skills/era-build/SKILL.md) | Copies the shape of the closest existing feature, builds the requirement with tests, runs unslop |
 | [`era-unslop`](../skills/era-unslop/SKILL.md) | Strips narrating comments, dead code, needless null checks and one-use interfaces from the diff |
 | [`/era-review`](../skills/era-review/SKILL.md) | Build, test and format checks, then 2 parallel reviewers (bugs, rules); not ready while the branch's own code has a critical or major issue |
