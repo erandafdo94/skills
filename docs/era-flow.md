@@ -1,6 +1,6 @@
 # The era flow
 
-Ten Claude Code skills for how I build .NET and React systems. Every skill runs on its own: none needs another to have run first, and none depends on skills from other people. They connect only through files in the repo they work on: `CONVENTIONS.md` and the ADRs in `docs/adr/`.
+Eleven Claude Code skills for how I build .NET and React systems. Every skill runs on its own: none needs another to have run first, and none depends on skills from other people. They connect only through files in the repo they work on: `CONVENTIONS.md`, the ADRs in `docs/adr/` and the specs in `docs/specs/`.
 
 ![The era flow](era-flow.png)
 
@@ -8,13 +8,14 @@ Ten Claude Code skills for how I build .NET and React systems. Every skill runs 
 flowchart TD
   setup["<b>/era-init</b><br/>scaffolds a new repo or reads an existing one<br/>writes CONVENTIONS.md"]
   research[["<b>7 research lenses</b><br/>books · docs · practitioners<br/>companies at scale · papers<br/>reference repos · the case against"]]
+  grill["<b>/era-grill</b><br/>grills a blurry requirement<br/>writes docs/specs/"]
   arch["<b>/era-architect</b><br/>grills the forces, compares patterns<br/>teaches the pick, writes an ADR"]
   build["<b>/era-build</b><br/>builds the requirement<br/>with tests"]
   unslop["<b>era-unslop</b><br/>strips AI slop from the diff"]
   pr["<b>/era-review</b><br/>checks + 2 parallel reviewers<br/>critical · major · minor"]
   ship["<b>/era-ship</b><br/>deploy order, what to watch<br/>rollback, verify after deploy"]
 
-  setup --> arch --> build --> unslop --> pr --> ship
+  setup --> grill --> arch --> build --> unslop --> pr --> ship
   research -.-> arch
 
   subgraph any["Run any time"]
@@ -25,7 +26,7 @@ flowchart TD
     help["<b>/era-help</b><br/>which skill<br/>fits now"]
   end
 
-  shared[("<b>Shared through the repo</b><br/>CONVENTIONS.md · docs/adr/ · no task state between skills")]
+  shared[("<b>Shared through the repo</b><br/>CONVENTIONS.md · docs/adr/ · docs/specs/ · no task state between skills")]
 
   ship ~~~ any
   any ~~~ shared
@@ -34,7 +35,7 @@ flowchart TD
   classDef side fill:#ffffff,stroke:#1c1c1a,stroke-width:2px,stroke-dasharray:6 4,color:#1c1c1a
   classDef res fill:#f6e7df,stroke:#b5562f,stroke-width:2px,color:#1c1c1a
   classDef data fill:#e8efe9,stroke:#2f5d50,stroke-width:2px,color:#1c1c1a
-  class setup,arch,build,unslop,pr,ship step
+  class setup,grill,arch,build,unslop,pr,ship step
   class debug,check,retro,help side
   class research res
   class shared data
@@ -46,6 +47,7 @@ flowchart TD
 | Skill | What it does |
 |---|---|
 | [`/era-init`](../skills/era-init/SKILL.md) | New repo: scaffolds the stack you name in clean architecture. Every repo: writes `CONVENTIONS.md` |
+| [`/era-grill`](../skills/era-grill/SKILL.md) | Grills a blurry requirement in rounds of up to 3 questions, then writes a spec in `docs/specs/`, split into one file per buildable slice when it is big |
 | [`/era-architect`](../skills/era-architect/SKILL.md) | Grills the requirement for the forces that decide the design, runs 7 research lenses in parallel, compares 2 or 3 patterns with the simplest always included, teaches the pick, lists tasks, offers an ADR |
 | [`/era-build`](../skills/era-build/SKILL.md) | Copies the shape of the closest existing feature, builds the requirement with tests, runs unslop |
 | [`era-unslop`](../skills/era-unslop/SKILL.md) | Strips narrating comments, dead code, needless null checks and one-use interfaces from the diff |
