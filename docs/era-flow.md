@@ -46,7 +46,7 @@ flowchart TD
 
 | Skill | What it does |
 |---|---|
-| [`/era-init`](../skills/era-init/SKILL.md) | New repo: scaffolds the stack you name in clean architecture. Every repo: writes `CONVENTIONS.md` |
+| [`/era-init`](../skills/era-init/SKILL.md) | New repo: scaffolds the stack and architecture you confirm. Every repo: writes `CONVENTIONS.md` |
 | [`/era-grill`](../skills/era-grill/SKILL.md) | Grills a blurry requirement in rounds of up to 3 questions, then writes a spec in `docs/specs/`, split into one file per buildable slice when it is big |
 | [`/era-architect`](../skills/era-architect/SKILL.md) | Grills the requirement for the forces that decide the design, runs 7 research lenses in parallel, compares 2 or 3 patterns with the simplest always included, teaches the pick, lists tasks, offers an ADR |
 | [`/era-build`](../skills/era-build/SKILL.md) | Copies the shape of the closest existing feature, builds the requirement with tests, runs unslop |

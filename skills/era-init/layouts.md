@@ -1,8 +1,17 @@
-# Clean-architecture layouts
+# Layouts
 
-Dependency rule for every layout: **outer layers depend on inner ones, never the reverse**. The core (domain, application) has no framework, HTTP or storage imports. Infrastructure implements the interfaces (ports) the application declares.
+## Simple
 
-## React + TypeScript
+For CRUD and small apps. Group code by feature; split it into layers only when a feature grows business rules.
+
+- **React + TypeScript**: Vite, Vitest + Testing Library, ESLint + Prettier. `src/features/<feature>/` holds that feature's components, hooks and API calls; shared pieces go in `src/shared/`.
+- **.NET**: ASP.NET Core, xUnit, Testcontainers, `dotnet format`. One `Api` project with `Features/<Feature>/` folders (endpoint, handler, data access together), and one `Api.Tests` project with integration tests against a real database.
+
+## Clean architecture
+
+For domains with real business rules. Dependency rule for every layout: **outer layers depend on inner ones, never the reverse**. The core (domain, application) has no framework, HTTP or storage imports. Infrastructure implements the interfaces (ports) the application declares.
+
+### React + TypeScript
 
 Vite, Vitest + Testing Library, MSW for network mocks, ESLint + Prettier.
 
@@ -19,7 +28,7 @@ src/
 - Server data goes through TanStack Query inside `ui` hooks, backed by the use cases.
 - Enforce the direction with ESLint `import/no-restricted-paths`.
 
-## .NET
+### .NET
 
 ASP.NET Core, xUnit, Testcontainers, `dotnet format`.
 
@@ -38,4 +47,4 @@ tests/
 
 ## Full stack
 
-Put each app in its own folder (`web/`, `api/`), each with its own layout above.
+Put each app in its own folder (`web/`, `api/`), each with its own layout above. The two apps may use different architectures.

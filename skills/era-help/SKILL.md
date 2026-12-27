@@ -9,7 +9,7 @@ Show the user this table. If they described what they are about to do, recommend
 
 | Skill | Use it when |
 |---|---|
-| `/era-init` | Starting a new repo (scaffolds clean architecture) or setting up an existing one: writes `CONVENTIONS.md` |
+| `/era-init` | Starting a new repo (scaffolds the architecture you pick) or setting up an existing one: writes `CONVENTIONS.md` |
 | `/era-grill` | A requirement is blurry: grills it into a spec in `docs/specs/` |
 | `/era-architect` | A requirement needs a design decision: which pattern, which trade-off |
 | `/era-build` | You have a requirement to build, with tests |
