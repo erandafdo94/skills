@@ -12,7 +12,7 @@ Give every agent the same packet: the problem line from step 1, the confirmed fo
 4. **At scale**: Tier 4. How companies solved this exact problem in production, at what scale, and what it cost them. Prefer talks and posts with numbers.
 5. **Theory**: Tier 5. Only for consistency, replication, consensus, ordering or partitioning questions; skip otherwise and report "not applicable".
 6. **The other side**: Tier 7. The strongest case against each candidate: failures, regrets, migrations away from it.
-7. **Reference code**: Tier 6, plus a GitHub search for well-maintained repos solving the same problem in .NET or React. Report how they structure it, with file paths.
+7. **Reference code**: Tier 6, plus a GitHub search for well-maintained repos solving the same problem in the repo's stack. Report how they structure it, with file paths.
 
 Each lens goes past its tier when the problem needs it: any high-quality source counts. Rank a source by how directly it is grounded (the author's own work, production numbers, real code) over how popular it is.
 

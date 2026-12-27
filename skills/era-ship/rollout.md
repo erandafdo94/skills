@@ -37,6 +37,16 @@
 ## Caches
 - **Shape changes**: a new serialised shape cannot be read by the old version and the reverse. Version the cache key (`orders:v2:{id}`).
 
+## Infrastructure
+- **Order**: apply infrastructure before the code that needs it. Preview it first (`terraform plan`, `az deployment what-if`).
+- **Scaling and networking**: change them while the old code still runs, and check it still works before the new code ships.
+- **Rollback**: re-apply the previous version of the infrastructure code. Deleting a resource that holds data is **one-way**: back it up first.
+
+## Auth
+- **Widen, then tighten**: first ship the new policies, roles or scopes alongside the old ones, then move clients and users, then remove the old ones. Tightening first locks users out.
+- **Order**: grant roles and scopes in the identity provider before the code that checks them ships.
+- **Rollback**: redeploy the previous version; keep the old roles and scopes until the release is verified.
+
 ## Staged rollout
 - **Canary or slots**: deploy to a small share of traffic or a staging slot first, watch the signals, then promote.
 - **Rollback**: shift traffic back, or swap the slot.
