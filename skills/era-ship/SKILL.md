@@ -2,16 +2,16 @@
 name: era-ship
 description: Plan a safe release of a branch or PR (deploy order, flags, what to watch, how to roll back), and verify it after deploy.
 disable-model-invocation: true
-argument-hint: "Branch or PR, or 'verify' after deploying"
+argument-hint: "Branch or PR, or 'verify <PR>' after deploying"
 ---
 
 Get the change into production without an incident. The output is a **release plan**: every risky part of the change gets a deploy order, a signal to watch and a rollback.
 
-When the argument is `verify`, skip to step 6.
+When the argument is `verify`, skip to step 6. The PR is the one named after `verify`; without one, list your recently merged PRs (`gh pr list --state merged --author @me --limit 5`) and ask which one was deployed.
 
 ## 1. Pin the change
 
-The diff between the branch or PR and its base (`git diff <base>...HEAD`, or `gh pr diff`). The base is the first that gives one: the user's argument, the PR's base (`gh pr view --json baseRefName`), `## Branches` in `CONVENTIONS.md`, or else ask the user. Read `CONVENTIONS.md` and `docs/adr/` if they exist, and any deploy docs or pipeline files (`.github/workflows`, `azure-pipelines.yml`, `Dockerfile`, infrastructure code) to learn how this repo deploys.
+The diff between the branch or PR and its base (`git diff <base>...HEAD`, or `gh pr diff`). The base is the first that gives one: the user's argument, the PR's base (`gh pr view --json baseRefName`), the base `## Branches` in `CONVENTIONS.md` gives for this branch's kind (a hotfix when its name starts with `hotfix/` or it was cut from the production branch, otherwise a feature), or else ask the user. Read `CONVENTIONS.md` and `docs/adr/` if they exist, and any deploy docs or pipeline files (`.github/workflows`, `azure-pipelines.yml`, `Dockerfile`, infrastructure code) to learn how this repo deploys.
 
 Done when you can state how the repo deploys in one line ("GitHub Actions builds an image and deploys to Azure Container Apps, staging then production").
 
@@ -34,6 +34,8 @@ Done when every item is marked, with `file:line` for each present one.
 ## 3. Plan the rollout
 
 For each present item, read its section of [rollout.md](rollout.md) and write its deploy order and rollback. Then combine the items into one ordered sequence: what ships first, what waits, and what each step needs before the next can start.
+
+When the branch is a hotfix, the last step merges the production branch back into the feature base that `## Branches` names, so the fix is not lost at the next release.
 
 Done when every present item has an order and a rollback, and every step that cannot be undone is marked **one-way** with how to recover instead.
 
@@ -60,10 +62,10 @@ Show the user:
 {the trigger, in one line}
 ```
 
-Offer to add it to the PR body as a "Rollout" section.
+Ask, then add it to the PR body as a `## Rollout` section. Why: `verify` runs in a later session and reads the plan from there.
 
 ## 6. Verify after deploy
 
-Run the watch queries through the connected tool, comparing the window before the deploy with the window after it. If no tool is connected, give the user the queries to run and wait for the numbers.
+Read the `## Rollout` section from that PR's body (`gh pr view <PR> --json body`). If there is none, run steps 1 to 4 first. Run its watch queries through the connected tool, comparing the window before the deploy with the window after it. If no tool is connected, give the user the queries to run and wait for the numbers.
 
 Report each signal as ✓ (within threshold) or ✗ (breached, with the numbers). Recommend a rollback when any ✗ matches the rollback trigger.

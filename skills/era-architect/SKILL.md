@@ -15,7 +15,7 @@ Deliver steps 5–8 as separate messages, and end each one with a one-line quest
 
 ## 1. Find the real problem
 
-Read the argument, and the spec, ticket or `docs/specs/` file it names. In a repo, read `CONVENTIONS.md` and `docs/adr/` if they exist, then the code that serves the problem end to end: the callers (how often the client calls, and why), the handlers, and what already exists for it (caches, queues, jobs, retries).
+Read the argument, and the spec, ticket or `docs/specs/` file it names. In each repo the problem touches (a backend and a mobile app are two), read `CONVENTIONS.md` and `docs/adr/` if they exist, then the code that serves the problem end to end: the callers (how often the client calls, and why), the handlers, and what already exists for it (caches, queues, jobs, retries).
 
 A requirement often names a solution ("add a cache", "use Redis", "split into services"). Find the problem under it, and treat the named solution as one candidate, not the answer. When the problem is cost, load or latency, find what drives it, with numbers: who calls, how often, what each call costs.
 
@@ -55,7 +55,9 @@ Name patterns the catalog lacks from your own knowledge, marked **off-catalog**.
 
 Drop each candidate that breaks a hard constraint, and say which constraint.
 
-Done when 3 to 5 candidates survive, each names the force it addresses, and each dropped one names the constraint it breaks.
+Done when 3 to 5 candidates survive, or fewer because the hard constraints ruled the rest out; each survivor names the force it addresses, and each dropped one names the constraint it breaks.
+
+Skip step 4 when one candidate survives, or when the simplest viable one meets every force and adds nothing new to the repo; say so in one line. Why: a small change does not need seven research agents.
 
 ## 4. Research
 
@@ -75,12 +77,14 @@ Lead with three lines, in plain words, before any table or library name:
 
 When the ticket's goals cannot all be met, put that first, marked ⚠️, with the goal and the reason.
 
-Then compare 2 or 3 candidates in one table, the simplest viable one included. Keep each cell to 8 words or fewer, and explain each term the first time it appears. Why: long cells and unexplained terms made the table hard to follow.
+Then compare 2 or 3 candidates in one table, the simplest viable one included. With fewer survivors, fill the table with the dropped candidates, naming the constraint each breaks under **Wrong when**. Keep each cell to 8 words or fewer, and explain each term the first time it appears. Why: long cells and unexplained terms made the table hard to follow.
 
 | Option | What it does | Costs | Wrong when |
 |---|---|---|---|
 
 Below the table, under **What the sources say**, give up to 3 bullets: where the research agrees, where it conflicts and which force settles it, and the strongest counterargument to your pick with your answer to it.
+
+When step 4 was skipped, the section is one line saying why, plus the strongest counterargument and your answer.
 
 Done when the three lead lines make sense to someone who knows none of the library names, and the counterargument has an answer.
 
@@ -97,9 +101,22 @@ Teach each unfamiliar term the lesson uses, in a few words, the first time it ap
 
 ## 7. Tasks
 
-List the work as ordered, codeable tasks in chat. Each task is a **vertical slice**: it cuts through every layer it needs and leaves the app working. Give each task one line of what and one line of its done criterion. The first task is the thinnest end-to-end path, a **tracer bullet**. When the problem was cost or load, one task measures it before and after.
+List the work as ordered, codeable tasks. Each task is a **vertical slice**: it cuts through every layer it needs and leaves the app working. Give each task one line of what and one line of its done criterion. The first task is the thinnest end-to-end path, a **tracer bullet**. When the problem was cost or load, one task measures it before and after.
 
-Done when every task has a done criterion and task 1 is the tracer bullet.
+Write them to a plan file, so a later session can build them: `docs/specs/<name>/plan.md` when the spec is a folder, otherwise `docs/specs/<name>.plan.md`. With no spec, `<name>` is a short slug of the problem. When the work spans repos, write it in the repo that defines the contract. Why: tasks listed only in chat were lost when the session ended.
+
+```md
+# {Plan title}
+
+{One line: the problem. One line: the design. The ADR, if one is written.}
+
+- [ ] 1. {task} ({repo, when there are several}). Done when: {criterion}
+- [ ] 2. ...
+```
+
+When the work spans repos, name the repo on each task and order the tasks so the contract side comes first.
+
+Done when every task has a done criterion, task 1 is the tracer bullet, and the plan file matches the tasks shown.
 
 ## 8. Record the decision
 
@@ -113,4 +130,4 @@ Offer an ADR when all three are true: the decision is hard to reverse, a future 
 **Rejected**: {alternative}, because {reason}.
 ```
 
-End by telling the user they can build task 1 with `/era-build`.
+End by telling the user they can build task 1 with `/era-build <plan file>`.

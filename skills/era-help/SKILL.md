@@ -22,4 +22,10 @@ Show the user this table. If they described what they are about to do, recommend
 | `/era-retro` | At the end of a session, to turn corrections into rules |
 | `/era-update` | You want the latest era skills from the repo in `~/.claude/skills` |
 
+Work that is not a feature or a bug:
+
+- **Large refactor, migration or upgrade**: `/era-architect` to plan it, then `/era-build` one task at a time.
+- **Hotfix**: `/era-debug` (it cuts the `hotfix/` branch), then `/era-review` and `/era-ship`.
+- **Spans several repos**: `/era-architect` plans every repo; `/era-build` builds them one at a time, contract side first.
+
 Every skill runs on its own. None needs another to have run first.

@@ -47,6 +47,9 @@ A critical or major finding names a concrete scenario: the input or state, and t
 - No `dangerouslySetInnerHTML` with unsanitised data.
 - Interactive elements are reachable by keyboard and labelled.
 
+## Other stacks
+- For a stack with no section above (Python, Go, Java, React Native, and others), apply that stack's idiomatic equivalent of every .NET and React item: async and cancellation, pooled HTTP clients with timeouts, scoped database sessions, no N+1 queries, disposed resources, structured logs, UTC time, validated config, and the UI items for any frontend.
+
 ## Security
 - Every endpoint has explicit authorisation, and resource access checks ownership or tenant (no IDOR).
 - Input is validated at the boundary.
