@@ -35,6 +35,8 @@ Done when every item is marked, with `file:line` for each present one.
 
 For each present item, read its section of [rollout.md](rollout.md) and write its deploy order and rollback. Then combine the items into one ordered sequence: what ships first, what waits, and what each step needs before the next can start.
 
+When the branch is a hotfix, the last step merges the production branch back into the feature base that `## Branches` names, so the fix is not lost at the next release.
+
 Done when every present item has an order and a rollback, and every step that cannot be undone is marked **one-way** with how to recover instead.
 
 ## 4. Plan what to watch
@@ -60,10 +62,10 @@ Show the user:
 {the trigger, in one line}
 ```
 
-Offer to add it to the PR body as a "Rollout" section.
+Ask, then add it to the PR body as a `## Rollout` section. Why: `verify` runs in a later session and reads the plan from there.
 
 ## 6. Verify after deploy
 
-Run the watch queries through the connected tool, comparing the window before the deploy with the window after it. If no tool is connected, give the user the queries to run and wait for the numbers.
+Read the `## Rollout` section from the PR body (`gh pr view --json body`). If there is none, run steps 1 to 4 first. Run its watch queries through the connected tool, comparing the window before the deploy with the window after it. If no tool is connected, give the user the queries to run and wait for the numbers.
 
 Report each signal as ✓ (within threshold) or ✗ (breached, with the numbers). Recommend a rollback when any ✗ matches the rollback trigger.

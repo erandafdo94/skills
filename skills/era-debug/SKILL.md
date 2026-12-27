@@ -30,11 +30,15 @@ Done when one hypothesis is confirmed by evidence (a log line, a debugger value,
 
 ## 4. Fix
 
+Check the branch before changing code. When HEAD is a branch named in `## Branches` in `CONVENTIONS.md` (or `main`, `master`, `dev` or `develop` when that section is missing), propose a branch name and its base, ask, and create it. Why: work built on `dev` lands on `dev`, and `/era-review` then finds nothing to review. Use `fix/<slug>` from the feature base, or `hotfix/<slug>` from the production branch when the bug is in production and cannot wait for the next release.
+
 Make the smallest change that removes the root cause. Then search the codebase for the same pattern elsewhere (`grep` the shape of the bug) and list every other site.
+
+Done when the change is made on a work branch and every other site is listed.
 
 ## 5. Lock it
 
-The reproduction becomes a regression test, named for the bug's behaviour. Done when:
+The reproduction becomes a regression test, named for the bug's behaviour. Run `era-unslop` on your changes with the Skill tool. Done when:
 
 - The regression test passes.
 - The full suite passes.
@@ -48,3 +52,5 @@ The reproduction becomes a regression test, named for the bug's behaviour. Done 
 - **Same pattern elsewhere**: the sites from step 4, and whether you fixed them.
 
 When the cause is systemic, propose one rule for `CONVENTIONS.md` that would prevent it.
+
+Leave the work uncommitted, and end with: "Check it with `/era-review`."

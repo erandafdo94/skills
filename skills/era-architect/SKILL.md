@@ -57,6 +57,8 @@ Drop each candidate that breaks a hard constraint, and say which constraint.
 
 Done when 3 to 5 candidates survive, each names the force it addresses, and each dropped one names the constraint it breaks.
 
+Skip step 4 when one candidate survives, or when the simplest viable one meets every force and adds nothing new to the repo; say so in one line. Why: a small change does not need seven research agents.
+
 ## 4. Research
 
 Follow [RESEARCH.md](RESEARCH.md) to launch the research lenses as parallel background agents, across the sources in [SOURCES.md](SOURCES.md), with the confirmed forces and the surviving candidates. Tell the user they are running, and post progress as one line, not a multi-part status block.
@@ -99,7 +101,7 @@ Teach each unfamiliar term the lesson uses, in a few words, the first time it ap
 
 List the work as ordered, codeable tasks. Each task is a **vertical slice**: it cuts through every layer it needs and leaves the app working. Give each task one line of what and one line of its done criterion. The first task is the thinnest end-to-end path, a **tracer bullet**. When the problem was cost or load, one task measures it before and after.
 
-Write them to `docs/specs/<name>/plan.md` (into the spec's folder when the argument was a spec), so a later session can build them. Why: tasks listed only in chat were lost when the session ended.
+Write them to a plan file, so a later session can build them: `docs/specs/<name>/plan.md` when the spec is a folder, otherwise `docs/specs/<name>.plan.md`. Why: tasks listed only in chat were lost when the session ended.
 
 ```md
 # {Plan title}
@@ -126,4 +128,4 @@ Offer an ADR when all three are true: the decision is hard to reverse, a future 
 **Rejected**: {alternative}, because {reason}.
 ```
 
-End by telling the user they can build task 1 with `/era-build docs/specs/<name>/plan.md`.
+End by telling the user they can build task 1 with `/era-build <plan file>`.

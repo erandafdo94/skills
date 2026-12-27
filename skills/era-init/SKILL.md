@@ -37,6 +37,6 @@ Show the draft and let the user edit it, then write it. Add this line to `CLAUDE
 Follow the rules in CONVENTIONS.md. Respect the decisions in docs/adr/.
 ```
 
-Done when every rule has a reason and every command in `## Commands` has run green once.
+Done when every rule has a reason and every command in `## Commands` has run once: green, or, in an existing repo, failing in a way the user confirms was already there.
 
 End with: "Next: `/era-grill` if the requirement is vague, otherwise `/era-architect`, then `/era-build` and `/era-review`."

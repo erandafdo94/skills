@@ -39,6 +39,8 @@ Done when you have the spec, or have noted that none exists.
 
 Run the build, the tests and the format check from `## Commands` in `CONVENTIONS.md`, or as CI runs them. Each failure is a critical issue.
 
+Done when every check has run and each failure is listed as critical.
+
 ## 5. Review
 
 Spawn two sub-agents in parallel, in the foreground. Give each the diff command, the path to `CONVENTIONS.md` and the ADRs, the path to [CHECKLIST.md](../era-shared/CHECKLIST.md) with the sections it owns, the spec from step 3, and, when there is history, the new-code diff command and the earlier findings with their statuses.
