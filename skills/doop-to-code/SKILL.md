@@ -20,7 +20,7 @@ wrong, say so and let the user fix it in Doop.
   Use one `agent_name` (e.g. "Claude") on every Doop call and `set_status` per phase so people
   on the canvas see what you are doing ("Implementing Holdings screen in code").
 - Read the project's rules before touching code: `AGENTS.md`, `CLAUDE.md`, `README.md`,
-  migration notes, in every repo involved (frontend and backend). They decide file placement,
+  `CONVENTIONS.md`, the ADRs in `docs/adr/`, migration notes, in every repo involved (frontend and backend). They decide file placement,
   naming, styling approach, test and format commands, and what needs the user's sign-off.
   Project rules win on *how code is organised*; the Doop frame wins on *how it looks*.
 
