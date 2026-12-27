@@ -24,7 +24,7 @@
 
 ## Cache-aside
 - **Use when**: reads dominate and slightly stale data is acceptable.
-- **Avoid when**: you cannot define who invalidates the entry. That missing owner is the usual bug.
+- **Avoid when**: you cannot define who invalidates the entry; that missing owner is the usual bug. Also when the value must be live: share the read ([performance.md](performance.md)) instead of keeping it.
 - **.NET**: `HybridCache` (.NET 9 and later; in-memory plus distributed, with stampede protection). Output caching for whole responses.
 - **Source**: Azure Architecture Center, "Cache-Aside pattern".
 

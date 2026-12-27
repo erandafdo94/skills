@@ -7,7 +7,7 @@ The era skills form one flow; see [docs/era-flow.md](docs/era-flow.md).
 
 - [doop-to-code](skills/doop-to-code/SKILL.md): Turn a Doop design into working code that matches the design.
 - [era-agent-docs](skills/era-agent-docs/SKILL.md): Write or tighten a skill, CLAUDE.md or AGENTS.md.
-- [era-architect](skills/era-architect/SKILL.md): Turn a requirement into an architecture pattern, teach it, and list the tasks.
+- [era-architect](skills/era-architect/SKILL.md): Find the design that solves a requirement or problem, teach it, and list the tasks.
 - [era-build](skills/era-build/SKILL.md): Build a requirement with tests, following the repo's conventions.
 - [era-codebase-check](skills/era-codebase-check/SKILL.md): Clean-code audit of the repo, ranked by impact.
 - [era-init](skills/era-init/SKILL.md): Scaffold a new repo in clean architecture, or set up an existing one, and write CONVENTIONS.md.
