@@ -21,9 +21,11 @@ Done when you can state the current architecture in two lines, or have confirmed
 
 Read [patterns/INDEX.md](patterns/INDEX.md) and every catalog file it routes this problem to. Note the candidate patterns, always including the **simplest viable** one (often plain CRUD, a transaction script, or what the repo already does).
 
+The catalog is a starting map, not the limit. When no signal row matches, or no catalog pattern addresses the requirement's hardest force, name candidates from your own knowledge and mark them **off-catalog**; the research checks them like any other. Never force-fit a catalog pattern to a problem it does not solve.
+
 Then follow [RESEARCH.md](RESEARCH.md) to launch the research lenses as parallel background agents, across the sources in [SOURCES.md](SOURCES.md). Tell the user they are running. While the research runs, post progress as one line, not a multi-part status block.
 
-Done when the agents are launched and the candidate list is written down.
+Done when the agents are launched and the candidate list includes the simplest viable option and at least one candidate that addresses the hardest force.
 
 ## 3. Grill the forces
 
@@ -36,13 +38,15 @@ While the research runs, interview the user relentlessly about the requirement. 
 
 Done when every force that could flip the recommendation is answered or explicitly assumed, and the user confirms a one-line-per-force summary.
 
-If a confirmed force adds a candidate the research did not cover, launch one more lens 1 agent for it.
+If a confirmed force, or a research agent, adds a candidate the research did not cover, launch one more lens 1 agent and one lens 6 agent for it.
 
 ## 4. Synthesise
 
 Wait for every research agent to report, then synthesise as [RESEARCH.md](RESEARCH.md) describes.
 
-Done when every lens has reported and each claim you will use has its source.
+Done when every lens has reported, every candidate an agent proposed has been researched, and each claim you will use has its source.
+
+If no candidate solves the requirement's hardest force, say so plainly, name what is missing, and design a solution from first principles: state the invariant it must keep, the mechanism, and how it fails. Research that design with lenses 1 and 6 before recommending it.
 
 ## 5. Recommend
 

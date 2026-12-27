@@ -18,7 +18,7 @@ Each lens goes past its tier when the problem needs it: any high-quality source 
 
 ## The brief for each agent
 
-"Research this from your lens only. Report up to 10 findings. For each finding give: the claim, the source (URL, or book and chapter), the source's date, and which candidate it supports or weakens. Flag every place where sources disagree. End with your lens's verdict in one line. Under 500 words."
+"Research this from your lens only. Report up to 10 findings. For each finding give: the claim, the source (URL, or book and chapter), the source's date, and which candidate it supports or weakens. Flag every place where sources disagree. If your sources solve this problem with a pattern that is not in the candidate list, report it as a **new candidate** with its source. End with your lens's verdict in one line. Under 500 words."
 
 ## Synthesis
 

@@ -12,5 +12,6 @@ Route the problem by its signals:
 | Services or modules talking async, events, queues, background jobs | [messaging.md](messaging.md) |
 | External calls, spikes, partial outages, rate limits, retries | [resilience.md](resilience.md) |
 | React state, data fetching, complex UI flows, frontend structure | [frontend.md](frontend.md) |
+| None of the above | No file: name off-catalog candidates, as SKILL.md step 2 says |
 
 Most requirements hit two files. Read every file the signals route to.
