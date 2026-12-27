@@ -25,7 +25,7 @@ Compare every file under the clone's `skills/` with the same path under `~/.clau
 - **Edited locally**: differs, and there is no `.era-version` or the local file does not match its commit.
 - **Removed upstream**: a file in a local skill folder that the repo also has, but not in the target commit; or a local `era-*` folder that the target commit does not have.
 
-Leave local folders that are not in the repo and not `era-*` alone.
+Leave local folders that are not in the repo and not `era-*` alone, and leave local dotfiles (such as `list-skills/.artifact`) alone: they are state the skill keeps, not files the repo removed.
 
 Done when every file is in exactly one group.
 

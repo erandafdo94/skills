@@ -59,7 +59,4 @@ Done when every confirmed slice has a file and every Given/When/Then could becom
 
 ## 5. Hand off
 
-Recommend exactly one next skill, in one line:
-
-- `/era-architect docs/specs/<name>` if step 2 flagged a pattern or trade-off decision.
-- `/era-build docs/specs/<name>/01-<slice>.md` otherwise.
+Recommend `/era-architect docs/specs/<name>`, in one line, naming any pattern or trade-off decision step 2 flagged.
