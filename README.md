@@ -10,7 +10,7 @@ The era skills form one flow; see [docs/era-flow.md](docs/era-flow.md).
 - [era-architect](skills/era-architect/SKILL.md): Turn a requirement into an architecture pattern, teach it, and list the tasks.
 - [era-build](skills/era-build/SKILL.md): Build a requirement with tests, following the repo's conventions.
 - [era-codebase-check](skills/era-codebase-check/SKILL.md): Clean-code audit of the repo, ranked by impact.
-- [era-init](skills/era-init/SKILL.md): Scaffold a new repo in clean architecture, or set up an existing one, and write CONVENTIONS.md.
+- [era-init](skills/era-init/SKILL.md): Scaffold a new repo in the architecture you confirm, or set up an existing one, and write CONVENTIONS.md.
 - [era-debug](skills/era-debug/SKILL.md): Find and fix a bug's root cause, with a regression test.
 - [era-grill](skills/era-grill/SKILL.md): Grill a blurry requirement into a spec that era-build can read.
 - [era-help](skills/era-help/SKILL.md): List the era skills and suggest one.
