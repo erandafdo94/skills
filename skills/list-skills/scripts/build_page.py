@@ -2,6 +2,8 @@
 """Render the skills catalog page from Claude's categorized labels plus the on-disk scan.
 
 Usage: build_page.py labels.json out.html
+Also writes skill-files.json next to out.html: every skill's Markdown files, which the page
+loads when you open a skill to read it. Publish both files.
 labels.json: [{"name", "category", "label", "source"?, "description"?}]
   - name: as list_skills.py --json prints it (e.g. "mattpocock-skills:tdd").
   - source/description: only for skills not on disk (built-in Claude Code skills): source "builtin".
@@ -28,6 +30,15 @@ def kind(source):
     return {"other-agents": "agents"}.get(source, source)
 
 
+def md_files(path):
+    root = Path(path)
+    if not root.is_dir():
+        return []
+    files = [f for f in root.rglob("*.md") if not any(p.startswith(".") or p == "node_modules" for p in f.relative_to(root).parts)]
+    files.sort(key=lambda f: (f.name != "SKILL.md", len(f.relative_to(root).parts), str(f).lower()))
+    return [{"path": str(f.relative_to(root)), "text": f.read_text(errors="replace")} for f in files]
+
+
 def main():
     labels_path, out_path = sys.argv[1], sys.argv[2]
     labels = {e["name"]: e for e in json.loads(Path(labels_path).read_text())}
@@ -46,7 +57,7 @@ def main():
             print("Unknown category for: " + ", ".join(bad) + "\nUse one of: " + ", ".join(CATEGORIES), file=sys.stderr)
         sys.exit(1)
 
-    skills, seen = [], set()
+    skills, seen, files = [], set(), {}
     for s in disk:
         e = labels[s["name"]]
         src = s["source"]
@@ -55,7 +66,10 @@ def main():
             "source": kind(src), "enabled": s["enabled"],
             "plugin": src.split(":", 1)[1].split("@")[0] if src.startswith("plugin:") else "",
             "description": " ".join(s["description"].split()),
+            "path": s["path"].replace(str(Path.home()), "~", 1),
         })
+        files[s["name"]] = md_files(s["path"])
+        skills[-1]["files"] = len(files[s["name"]])
         seen.add(s["name"])
     for n, e in labels.items():  # built-ins Claude listed that aren't on disk
         if n not in seen:
@@ -63,6 +77,7 @@ def main():
                 "name": n, "label": e["label"], "category": e["category"],
                 "source": e.get("source", "builtin"), "enabled": True, "plugin": "",
                 "description": " ".join(e.get("description", "").split()),
+                "path": "", "files": 0,
             })
     skills.sort(key=lambda s: s["name"].split(":")[-1])
 
@@ -73,10 +88,12 @@ def main():
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     page = (Path(__file__).parent / "template.html").read_text().replace("__DATA__", blob)
     Path(out_path).write_text(page)
+    files_path = Path(out_path).parent / "skill-files.json"
+    files_path.write_text(json.dumps(files, ensure_ascii=False))
     counts = {}
     for s in skills:
         counts[s["source"]] = counts.get(s["source"], 0) + 1
-    print(json.dumps({"out": out_path, "total": len(skills), "by_source": counts}))
+    print(json.dumps({"out": out_path, "files": str(files_path), "total": len(skills), "by_source": counts}))
 
 
 if __name__ == "__main__":

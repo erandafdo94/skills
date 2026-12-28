@@ -56,6 +56,8 @@ Write it in your scratchpad (or the cwd if there's none). One entry per skill fr
 python3 ~/.claude/skills/list-skills/scripts/build_page.py <labels.json> <scratchpad>/my-skills.html
 ```
 
+It also writes `skill-files.json` beside the page: every skill's Markdown files, which the page's reader loads. Publish both.
+
 If it exits 1, it names skills you missed or bad categories. Fix `labels.json` and rerun. Don't edit the HTML by hand; change `scripts/template.html` if the design needs to change.
 
 ## 4. Publish: create or update
@@ -65,7 +67,7 @@ If it exits 1, it names skills you missed or bad categories. Fix `labels.json` a
 3. **Not found** (or the saved one was deleted) → publish a new artifact with title `My skills` and icon `list`.
 4. **Save** the artifact's URL or slug to `~/.claude/skills/list-skills/.artifact`.
 
-Use whichever artifact tool this session has: the `Artifact` tool (`publish` with `file_path`, plus `url` to update) or the claude-artifacts MCP (`publish_files` with `slug` + `base_version` to update).
+Use whichever artifact tool this session has: the `Artifact` tool (`publish` with `file_path`, `files: {"skill-files.json": <path>}`, plus `url` to update) or the claude-artifacts MCP (`publish_files` with `index.html` and `skill-files.json`, plus `slug` + `base_version` to update).
 
 ## 5. Reply
 
