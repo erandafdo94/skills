@@ -1,6 +1,6 @@
 # Doop frames
 
-How the UI skills lay out a canvas, so `era-doop-to-code` finds every state, size and theme of a screen.
+How to lay out a canvas, so `era-doop-to-code` finds every state, size and theme of a screen.
 
 ## Canvas
 

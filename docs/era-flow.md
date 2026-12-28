@@ -1,6 +1,6 @@
 # The era flow
 
-Seventeen Claude Code skills for how I build .NET and React systems. Every skill runs on its own: none needs another to have run first, and none depends on skills from other people. They connect only through files in the repo they work on: `CONVENTIONS.md`, the ADRs in `docs/adr/` and the specs in `docs/specs/`.
+Fifteen Claude Code skills for how I build .NET and React systems. Every skill runs on its own: none needs another to have run first, and none depends on skills from other people. They connect only through files in the repo they work on: `CONVENTIONS.md`, the ADRs in `docs/adr/` and the specs in `docs/specs/`.
 
 ![The era flow](era-flow.png)
 
@@ -11,7 +11,7 @@ flowchart TD
   grill["<b>/era-grill</b><br/>grills a blurry requirement<br/>writes docs/specs/"]
   arch["<b>/era-architect</b><br/>finds the real problem, grills constraints<br/>recommends a design, writes an ADR"]
   build["<b>/era-build</b><br/>builds the requirement<br/>with tests, runs era-unslop"]
-  ui["<b>UI work, in Doop</b><br/>/era-ui · new design<br/>/era-code-to-ui · copy code 1:1<br/>/era-code-improve-ui · better version"]
+  ui["<b>/era-ui</b><br/>designs in Doop: new,<br/>improved, or copied from code"]
   d2c["<b>/era-doop-to-code</b><br/>builds the design<br/>to match the frame"]
   pr["<b>/era-review</b><br/>checks + 2 parallel reviewers<br/>critical · major · minor"]
   ship["<b>/era-ship</b><br/>deploy order, what to watch<br/>rollback, verify after deploy"]
@@ -56,9 +56,7 @@ flowchart TD
 | [`/era-grill`](../skills/era-grill/SKILL.md) | Grills a blurry requirement in rounds of up to 3 questions, then writes a spec in `docs/specs/`, split into one file per buildable slice when it is big |
 | [`/era-architect`](../skills/era-architect/SKILL.md) | Finds the real problem under the request, grills the hard constraints first, generates candidates from every family of solution (off-catalog included), runs 7 research lenses, recommends in plain words, teaches the pick, lists tasks, offers an ADR |
 | [`/era-build`](../skills/era-build/SKILL.md) | Copies the shape of the closest existing feature, builds the requirement with tests, runs unslop |
-| [`/era-ui`](../skills/era-ui/SKILL.md) | Cuts the main task's steps, offers 3 directions, then designs the screens in Doop with phone, dark, state and motion frames |
-| [`/era-code-to-ui`](../skills/era-code-to-ui/SKILL.md) | Copies the running app into Doop with its tokens and components, checked by pixel diff |
-| [`/era-code-improve-ui`](../skills/era-code-improve-ui/SKILL.md) | Audits an existing screen, agrees the scope, and designs the better version, keeping the original to compare |
+| [`/era-ui`](../skills/era-ui/SKILL.md) | Designs in Doop. New: cuts steps, offers 3 directions, draws phone, dark, state and motion frames. Improve: audits a design and fixes each finding. Copy: matches a screen in code 1:1, checked by pixel diff |
 | [`era-doop-to-code`](../skills/era-doop-to-code/SKILL.md) | Builds a Doop design with real data, agreeing API gaps first, and pixel-compares every frame with the running app |
 | [`era-unslop`](../skills/era-unslop/SKILL.md) | Strips narrating comments, dead code, needless null checks and one-use interfaces from the diff |
 | [`/era-review`](../skills/era-review/SKILL.md) | Build, test and format checks, then 2 parallel reviewers (bugs, rules); not ready while the branch's own code has a critical or major issue |

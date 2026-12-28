@@ -50,3 +50,13 @@ Design it; do not invert. Raise surfaces by making them lighter, since shadows v
 - **Fast**: 100–200ms for feedback, 200–350ms for panels and page changes. Ease out on enter, ease in and quicker on exit.
 - **Cheap**: animate `transform` and `opacity`. Never block input while something moves.
 - **Reduced motion**: under `prefers-reduced-motion`, replace movement with a short fade or nothing.
+
+## Critique
+
+Go through this file line by line against a screenshot of every new frame. Screenshots skip to the end of an animation, so check animated frames mid-motion with `delay_ms` too.
+
+- Walk the main task on the phone frames as someone who has never seen the product. Fix every point where the next step is not obvious.
+- Fix every **Slop** hit and every **Floor** failure.
+- Remove one thing from each screen that nobody would miss.
+
+Repeat until a full pass finds nothing to fix.

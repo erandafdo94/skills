@@ -1,13 +1,6 @@
----
-name: era-code-to-ui
-description: Recreate screens that exist in code as Doop frames that match the running app 1:1, with its tokens and components.
-disable-model-invocation: true
-argument-hint: "A route, screen or component (or 'whole app')"
----
+# Copy from code
 
-Copy the **running app** into Doop exactly as it is, flaws included. The app is the source of truth, and this skill never changes its code. Improving it is `/era-code-improve-ui`.
-
-Read [DOOP-FRAMES](../era-shared/doop-frames.md) first; it sets the canvas layout.
+Copy the **running app** into Doop exactly as it is, flaws included. The app is the source of truth, and this job never changes its code.
 
 **Privacy:** Doop is an external service. Run against mock or seed data. If only real data is available, replace names, emails, amounts and anything else personal with fakes of the same length.
 
@@ -52,4 +45,4 @@ Done when every frame is under 1% mismatch and what remains is only font smoothi
 
 ## Report
 
-The canvas link, a table of frames with their mismatch, the hard-coded values and near-duplicate components you found, and anything you could not match. List UI problems you noticed in one line each, unfixed, and offer `/era-code-improve-ui` for them.
+The canvas link, a table of frames with their mismatch, the hard-coded values and near-duplicate components you found, and anything you could not match. List UI problems you noticed in one line each, unfixed, and offer to improve them.
