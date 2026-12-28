@@ -2,6 +2,15 @@
 // Screenshot a running page and pixel-diff it against a Doop frame export.
 // Uses the Playwright installed in the current project (run from the frontend repo).
 // Output: actual.png, diff.png in --out, and a JSON summary on stdout.
+//
+// --ref    the frame exported as PNG at --scale (default 2); --width/--height are the frame's size.
+// --full-page  for a frame taller than the screen; keep --height at the real viewport height.
+// --setup  a module whose default export is async (page, context) => {}, called before the page
+//          loads. Use it for mocks, sign-in and theme, e.g. page.emulateMedia({ colorScheme: 'dark' }).
+//          To reach a state behind a click, register the click there and wait for the result:
+//            page.once('load', () => page.click('text=New order'))   with   --wait '[role=dialog]'
+// --styles "sel1,sel2"  also prints the computed styles and boxes of those elements.
+// Animations and transitions are switched off, so motion needs its own check.
 
 import { createRequire } from 'node:module'
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'

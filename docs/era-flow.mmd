@@ -4,12 +4,15 @@ flowchart TD
   grill["<b>/era-grill</b><br/>grills a blurry requirement<br/>writes docs/specs/"]
   arch["<b>/era-architect</b><br/>finds the real problem, grills constraints<br/>recommends a design, writes an ADR"]
   build["<b>/era-build</b><br/>builds the requirement<br/>with tests, runs era-unslop"]
+  ui["<b>UI work, in Doop</b><br/>/era-ui · new design<br/>/era-code-to-ui · copy code 1:1<br/>/era-code-improve-ui · better version"]
+  d2c["<b>/era-doop-to-code</b><br/>builds the design<br/>to match the frame"]
   pr["<b>/era-review</b><br/>checks + 2 parallel reviewers<br/>critical · major · minor"]
   ship["<b>/era-ship</b><br/>deploy order, what to watch<br/>rollback, verify after deploy"]
 
   setup -.->|vague requirement| grill -.-> arch
   setup --> arch --> build --> pr --> ship
   research -.-> arch
+  setup -.->|needs a UI| ui -.-> d2c -.-> pr
 
   subgraph any["Run any time"]
     direction LR
@@ -32,7 +35,7 @@ flowchart TD
   classDef res fill:#f6e7df,stroke:#b5562f,stroke-width:2px,color:#1c1c1a
   classDef data fill:#e8efe9,stroke:#2f5d50,stroke-width:2px,color:#1c1c1a
   class setup,arch,build,pr,ship step
-  class grill,debug,unslop,check,retro,help,docs,update side
+  class grill,ui,d2c,debug,unslop,check,retro,help,docs,update side
   class research res
   class shared data
   style any fill:#f7f6f2,stroke:#c9c6bc,stroke-width:1px,color:#6b6a64

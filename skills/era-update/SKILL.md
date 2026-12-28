@@ -23,9 +23,9 @@ Compare every file under the clone's `skills/` with the same path under `~/.clau
 - **Same**: identical.
 - **Outdated**: differs, and the local file matches the version at the commit in `.era-version` (`git show <sha>:skills/<path>`). Safe to replace.
 - **Edited locally**: differs, and there is no `.era-version` or the local file does not match its commit.
-- **Removed upstream**: a file in a local skill folder that the repo also has, but not in the target commit; or a local `era-*` folder that the target commit does not have.
+- **Removed upstream**: a file in a local skill folder that the repo also has, but not in the target commit; or a local folder that the target commit does not have and that is `era-*` or was in the repo at the `.era-version` commit (a renamed skill leaves its old folder behind).
 
-Leave local folders that are not in the repo and not `era-*` alone, and leave local dotfiles (such as `list-skills/.artifact`) alone: they are state the skill keeps, not files the repo removed.
+Leave local folders that were never in the repo and are not `era-*` alone, and leave local dotfiles (such as `list-skills/.artifact`) alone: they are state the skill keeps, not files the repo removed.
 
 Done when every file is in exactly one group.
 

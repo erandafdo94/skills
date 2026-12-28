@@ -12,6 +12,10 @@ Show the user this table. If they described what they are about to do, recommend
 | `/era-init` | Starting a new repo (scaffolds the architecture you pick) or setting up an existing one: writes `CONVENTIONS.md` |
 | `/era-grill` | A requirement is blurry: grills it into a spec in `docs/specs/` |
 | `/era-architect` | A requirement or problem needs a design: which approach, which trade-off |
+| `/era-ui` | You need a new UI designed in Doop, before any code |
+| `/era-code-to-ui` | A screen exists in code and you want it in Doop, 1:1 |
+| `/era-code-improve-ui` | A screen exists in code and you want a better design for it in Doop |
+| `/era-doop-to-code` | The Doop design is ready and you want it built |
 | `/era-build` | You have a requirement to build, with tests |
 | `/era-debug` | Something is broken or slow |
 | `/era-unslop` | AI-written code needs cleaning before review |
