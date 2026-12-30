@@ -12,7 +12,7 @@ flowchart TD
   arch["<b>/era-architect</b><br/>finds the real problem, grills constraints<br/>recommends a design, writes an ADR"]
   build["<b>/era-build</b><br/>builds the requirement<br/>with tests, runs era-unslop"]
   ui["<b>/era-ui</b><br/>designs in Doop: new,<br/>improved, or copied from code"]
-  d2c["<b>/era-doop-to-code</b><br/>builds the design<br/>to match the frame"]
+  d2c["<b>/era-doop-to-code</b><br/>asks once, then builds<br/>the design end to end"]
   pr["<b>/era-review</b><br/>checks + 2 parallel reviewers<br/>critical · major · minor"]
   ship["<b>/era-ship</b><br/>deploy order, what to watch<br/>rollback, verify after deploy"]
 
@@ -57,7 +57,7 @@ flowchart TD
 | [`/era-architect`](../skills/era-architect/SKILL.md) | Finds the real problem under the request, grills the hard constraints first, generates candidates from every family of solution (off-catalog included), runs 7 research lenses, recommends in plain words, teaches the pick, lists tasks, offers an ADR |
 | [`/era-build`](../skills/era-build/SKILL.md) | Copies the shape of the closest existing feature, builds the requirement with tests, runs unslop |
 | [`/era-ui`](../skills/era-ui/SKILL.md) | Designs in Doop. New: cuts steps, offers 3 directions, draws phone, dark, state and motion frames. Improve: audits a design and fixes each finding. Copy: matches a screen in code 1:1, checked by pixel diff |
-| [`era-doop-to-code`](../skills/era-doop-to-code/SKILL.md) | Builds a Doop design with real data, agreeing API gaps first, and pixel-compares every frame with the running app |
+| [`era-doop-to-code`](../skills/era-doop-to-code/SKILL.md) | Hands-off: reads a Doop design, asks one round of questions, then builds it end to end with real data, pixel-compares every frame with the running app, reviews and fixes its own code, and reports the decisions it made |
 | [`era-unslop`](../skills/era-unslop/SKILL.md) | Strips narrating comments, dead code, needless null checks and one-use interfaces from the diff |
 | [`/era-review`](../skills/era-review/SKILL.md) | Build, test and format checks, then 2 parallel reviewers (bugs, rules); not ready while the branch's own code has a critical or major issue |
 | [`/era-ship`](../skills/era-ship/SKILL.md) | Release plan: deploy order, signals to watch, rollback; `verify` checks the signals after deploy |
