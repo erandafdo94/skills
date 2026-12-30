@@ -13,7 +13,7 @@ Show the user this table. If they described what they are about to do, recommend
 | `/era-grill` | A requirement is blurry: grills it into a spec in `docs/specs/` |
 | `/era-architect` | A requirement or problem needs a design: which approach, which trade-off |
 | `/era-ui` | You want a design in Doop: a new one, a better version of one, or a copy of a screen in code |
-| `/era-doop-to-code` | The Doop design is ready and you want it built |
+| `/era-doop-to-code` | The Doop design is ready and you want it built end to end, hands-off after one round of questions |
 | `/era-build` | You have a requirement to build, with tests |
 | `/era-debug` | Something is broken or slow |
 | `/era-unslop` | AI-written code needs cleaning before review |
