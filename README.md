@@ -5,6 +5,7 @@
 The era skills form one flow; see [docs/era-flow.md](docs/era-flow.md).
 
 
+- [bro](skills/bro/SKILL.md): Answer a question in the shortest possible way, in Simplified Technical English (ASD-STE100).
 - [era-agent-docs](skills/era-agent-docs/SKILL.md): Write or tighten a skill, CLAUDE.md or AGENTS.md.
 - [era-architect](skills/era-architect/SKILL.md): Find the design that solves a requirement or problem, teach it, and list the tasks.
 - [era-build](skills/era-build/SKILL.md): Build a requirement with tests, following the repo's conventions.
