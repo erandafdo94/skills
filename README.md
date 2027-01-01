@@ -80,11 +80,12 @@ These two need Doop, a shared design canvas, connected to Claude Code over MCP.
 | [era-update](skills/era-update/SKILL.md) | Update your local skills to the latest from this repo |
 | [list-skills](skills/list-skills/SKILL.md) | Build a searchable page of every skill you have |
 
-### Learn
+### Learn and ask
 
 | Skill | What it does |
 |---|---|
 | [teach-adhd](skills/teach-adhd/SKILL.md) | Teach a topic over many sessions with short, ADHD-friendly lessons |
+| [bro](skills/bro/SKILL.md) | Answer a question in the shortest possible way, in Simplified Technical English (ASD-STE100) |
 
 ## Bookmarks
 
