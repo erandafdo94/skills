@@ -1,6 +1,6 @@
 ---
 name: era-review
-description: Review the code written on this branch for critical, major and minor issues, and say whether it is ready for a PR.
+description: Review the code written on this branch for critical, major and minor issues, and open the PR when it is ready.
 disable-model-invocation: true
 argument-hint: "Optional base branch"
 ---
@@ -77,6 +77,16 @@ Merge the findings and drop duplicates. Check each critical and major one yourse
 
 Write the history file: the PR number, HEAD as the last reviewed commit, earlier findings the new code fixed as `fixed`, and every finding still open.
 
-Offer to fix the critical and major issues, or to accept any of them as known limits; record the user's choice in the history file. When ready, offer to write the PR body: what changed, why, how it was tested, the risk, and the accepted limits.
+Offer to fix the critical and major issues, or to accept any of them as known limits; record the user's choice in the history file.
 
 Done when the history file matches the report.
+
+## 8. Open the PR
+
+When the verdict is ready, commit this branch's work, push it and open the PR without asking. Leave unrelated changes uncommitted. Why: the user had to ask for the PR after every ready review. With an open PR, push to it instead.
+
+The body says what changed, why, how it was tested, the risk, the open minors and the accepted limits. Do not fix minors first. Why: the PR should hold the code that was reviewed.
+
+Save the PR number and new commit in the history file, then give the user the link, and say so if the repo merges or deploys PRs by itself.
+
+Done when, for a ready branch, the PR is open and the history file names it.
